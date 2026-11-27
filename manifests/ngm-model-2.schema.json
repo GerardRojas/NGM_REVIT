@@ -24,6 +24,7 @@
           "properties": {
             "origin": { "const": "sheet_bottom_left" },
             "y_up": { "const": true },
+            "reference_sheet": { "type": ["string", "null"], "description": "The sheet whose page corner is the origin when several sheets are exported (they keep the 3D View's registration on page middles)." },
             "note": { "type": "string" }
           }
         },

@@ -13,7 +13,8 @@
     "coordinate_system": {
       "origin": "sheet_bottom_left",
       "y_up": true,
-      "note": "Decimal feet. X right, Y up, origin at the bottom-left corner of each sheet's page (plan2revit/1). A mark at page fraction (u, v), v down, on a W x H px page at sf ft/px is X = u*W*sf, Y = (1 - v)*H*sf. Heights: level elevation_ft plus each element's base_offset_ft / elevation_ft. Sheets with no level sit on \"Unassigned\", offset along +X past the building."
+      "reference_sheet": "plan-a:1",
+      "note": "Decimal feet. X right, Y up, origin at the bottom-left corner of the sheet's page (plan2revit/1); several sheets keep the 3D View's registration (page middles on one point) and share the reference_sheet page's corner, which is each page's own when the pages are the same size. A mark at page fraction (u, v), v down, on a W x H px page at sf ft/px is X = u*W*sf, Y = (1 - v)*H*sf. Heights: level elevation_ft plus each element's base_offset_ft / elevation_ft. Sheets with no level sit on \"Unassigned\", offset along +X past the building."
     },
     "estimate": {
       "id": "est-0001",
