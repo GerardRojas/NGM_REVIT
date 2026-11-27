@@ -279,6 +279,33 @@ Schema completo en `manifests/_schema.json`. Estructura:
 
 `views` y `sheets` pueden ser `"use_template_defaults"` (usa lo definido en `templates/residential.json`) o un array explicito de vistas/sheets custom.
 
+### NGM Model Exchange v2 (`ngm-model/2`, desde 2026-11-27)
+
+Lo produce el **HUB**: estimador > pestaña **3D View** > Export > "Revit exchange (.ngm.json)". Sale de
+las marcas del take-off que estan VISIBLES en ese momento (aislamiento, ojos de nivel y de capa, capas
+Demolition/Existing). Schema: `manifests/ngm-model-2.schema.json` (draft 2020-12); ejemplo:
+`manifests/examples/ngm-model-2.example.json`. La copia de referencia vive junto al exportador en el
+HUB (`apps/hub-vite/src/features/estimator/ngm-model-2.schema.json`); si cambia alla, se copia aca.
+
+- **Es un SUPERSET de `plan2revit/1`** (el manifest que arma el API desde los vectores del PDF,
+  `GET /takeoff/plans/{id}/revit-manifest`): `meta`, `levels`, `walls`, `fixtures`, `rooms`, `floors` y
+  `sheets` conservan sus claves y su significado. Un lector de v1 sigue funcionando.
+- **Agrega:** `meta.units/coordinate_system/estimate/exported_at/exported_by` (solo id de usuario) y
+  `meta.scope` (que se exporto); en `walls[]` un muro por tramo recto con `thickness_ft`, `phase`
+  (`new|demo|existing`), `base_offset_ft`, `joins {start,end}` (ids de `joins[]`), `type_in_catalog` y
+  `source {mark_id, line_ids}`; en `fixtures[]` (puertas y ventanas) `host_wall_index`,
+  `offset_along_wall_ft`, `width_ft/height_ft/sill_ft`, `assumed`, `swing`, `placement`
+  (`marked|spread`); `floors[]` y `roofs[]` (nuevo) con `holes`, `thickness_ft`, pendiente; `rooms[]` con
+  `boundary` y `area_sf`; `components[]` (conteos: categoria de Revit, `family_hint`, punto, altura);
+  `lines[]` (fascia, cumbrera, tuberia, zanjas) con polilinea y `edgeKind`; `issues[]` con lo que no se
+  pudo expresar (abertura sin muro, tamaño supuesto, posicion repartida) para mostrarlo en el plugin.
+- **Coordenadas igual que v1:** pies decimales, Y arriba, origen abajo-izquierda de la PAGINA de cada
+  hoja. La altura NO va en X/Y: `levels[].elevation_ft` + el offset de cada elemento. Hojas sin nivel
+  van a `"Unassigned"`, corridas en +X, como en `merge_manifests`.
+- **El plugin debe leer v2 y seguir aceptando v1**: decidir por `meta.version` (`ngm-model/2` o
+  `plan2revit/1`; ausente = v1) y tratar todo lo nuevo como opcional al leer un v1. Ningun codigo de
+  Revit lee todavia ni v1 ni v2.
+
 ## Revit API - Capacidades Clave
 
 ### Lo que SI se puede via codigo

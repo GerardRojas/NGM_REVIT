@@ -1,0 +1,1862 @@
+{
+  "meta": {
+    "project_name": "Sample Residence - 123 Example St",
+    "project_type": "residential",
+    "created_by": "web_configurator",
+    "version": "ngm-model/2",
+    "compatible_with": [
+      "plan2revit/1"
+    ],
+    "producer": "ngm-hub/3d-view",
+    "source": "takeoff_marks",
+    "units": "ft",
+    "coordinate_system": {
+      "origin": "sheet_bottom_left",
+      "y_up": true,
+      "note": "Decimal feet. X right, Y up, origin at the bottom-left corner of each sheet's page (plan2revit/1). A mark at page fraction (u, v), v down, on a W x H px page at sf ft/px is X = u*W*sf, Y = (1 - v)*H*sf. Heights: level elevation_ft plus each element's base_offset_ft / elevation_ft. Sheets with no level sit on \"Unassigned\", offset along +X past the building."
+    },
+    "estimate": {
+      "id": "est-0001",
+      "name": "Sample Residence - 123 Example St"
+    },
+    "exported_at": "2026-11-27T12:00:00.000Z",
+    "exported_by": "user-0001",
+    "scope": {
+      "pieces": 25,
+      "isolated": false,
+      "levels": [
+        "Level 1",
+        "Level 2"
+      ],
+      "phases": [
+        "new",
+        "demo",
+        "existing"
+      ]
+    },
+    "source_sheets": [
+      1,
+      2
+    ]
+  },
+  "levels": [
+    {
+      "name": "Level 1",
+      "elevation_ft": 0,
+      "assumed": false,
+      "stacked": true,
+      "height_ft": 10,
+      "source": "title"
+    },
+    {
+      "name": "Level 2",
+      "elevation_ft": 10,
+      "assumed": false,
+      "stacked": true,
+      "height_ft": 10,
+      "source": "title"
+    }
+  ],
+  "walls": [
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        12,
+        70
+      ],
+      "end": [
+        52,
+        70
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-ext#0.0",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 40,
+      "joins": {
+        "start": "j1",
+        "end": "j2"
+      },
+      "label": "Exterior wall 2x6 ground floor",
+      "source": {
+        "mark_id": "p1c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    },
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        52,
+        70
+      ],
+      "end": [
+        52,
+        40
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-ext#0.1",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 30,
+      "joins": {
+        "start": "j2",
+        "end": "j3"
+      },
+      "label": "Exterior wall 2x6 ground floor",
+      "source": {
+        "mark_id": "p1c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 1
+      }
+    },
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        52,
+        40
+      ],
+      "end": [
+        12,
+        40
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-ext#0.2",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 40,
+      "joins": {
+        "start": "j3",
+        "end": "j4"
+      },
+      "label": "Exterior wall 2x6 ground floor",
+      "source": {
+        "mark_id": "p1c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 2
+      }
+    },
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        12,
+        40
+      ],
+      "end": [
+        12,
+        70
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-ext#0.3",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 30,
+      "joins": {
+        "start": "j4",
+        "end": "j1"
+      },
+      "label": "Exterior wall 2x6 ground floor",
+      "source": {
+        "mark_id": "p1c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 3
+      }
+    },
+    {
+      "type": "Int - Wall (4.5\")",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        32,
+        70
+      ],
+      "end": [
+        32,
+        52
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-int1#0.0",
+      "thickness_ft": 0.375,
+      "type_in_catalog": false,
+      "function": "interior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 18,
+      "joins": {
+        "start": "j5",
+        "end": "j6"
+      },
+      "label": "Interior partition 2x4",
+      "source": {
+        "mark_id": "p1c0-int1",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    },
+    {
+      "type": "Int - Wall (4.5\")",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        32,
+        52
+      ],
+      "end": [
+        52,
+        52
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-int2#0.0",
+      "thickness_ft": 0.375,
+      "type_in_catalog": false,
+      "function": "interior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 20,
+      "joins": {
+        "start": "j6",
+        "end": "j7"
+      },
+      "label": "Interior partition 2x4",
+      "source": {
+        "mark_id": "p1c0-int2",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    },
+    {
+      "type": "Int - CMU 4\" + Plaster",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        17,
+        52
+      ],
+      "end": [
+        27,
+        52
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-demo#0.0",
+      "thickness_ft": 0.5,
+      "type_in_catalog": true,
+      "function": "interior",
+      "phase": "demo",
+      "base_offset_ft": 0,
+      "length_ft": 10,
+      "joins": {
+        "start": null,
+        "end": null
+      },
+      "label": "Demo interior wall",
+      "source": {
+        "mark_id": "p1c0-demo",
+        "line_ids": [],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    },
+    {
+      "type": "Int - CMU 6\" + Plaster",
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "start": [
+        2,
+        70
+      ],
+      "end": [
+        2,
+        40
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p1c0-exist#0.0",
+      "thickness_ft": 0.6667,
+      "type_in_catalog": true,
+      "function": "interior",
+      "phase": "existing",
+      "base_offset_ft": 0,
+      "length_ft": 30,
+      "joins": {
+        "start": null,
+        "end": null
+      },
+      "label": "Existing garage wall 8 in CMU",
+      "source": {
+        "mark_id": "p1c0-exist",
+        "line_ids": [],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    },
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "start": [
+        12,
+        70
+      ],
+      "end": [
+        52,
+        70
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p2c0-ext#0.0",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 40,
+      "joins": {
+        "start": "j8",
+        "end": "j9"
+      },
+      "label": "Exterior wall 2x6 upper floor",
+      "source": {
+        "mark_id": "p2c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    },
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "start": [
+        52,
+        70
+      ],
+      "end": [
+        52,
+        40
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p2c0-ext#0.1",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 30,
+      "joins": {
+        "start": "j9",
+        "end": "j10"
+      },
+      "label": "Exterior wall 2x6 upper floor",
+      "source": {
+        "mark_id": "p2c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 1
+      }
+    },
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "start": [
+        52,
+        40
+      ],
+      "end": [
+        12,
+        40
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p2c0-ext#0.2",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 40,
+      "joins": {
+        "start": "j10",
+        "end": "j11"
+      },
+      "label": "Exterior wall 2x6 upper floor",
+      "source": {
+        "mark_id": "p2c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 2
+      }
+    },
+    {
+      "type": "Ext - Wall (6.5\")",
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "start": [
+        12,
+        40
+      ],
+      "end": [
+        12,
+        70
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p2c0-ext#0.3",
+      "thickness_ft": 0.5417,
+      "type_in_catalog": false,
+      "function": "exterior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 30,
+      "joins": {
+        "start": "j11",
+        "end": "j8"
+      },
+      "label": "Exterior wall 2x6 upper floor",
+      "source": {
+        "mark_id": "p2c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 3
+      }
+    },
+    {
+      "type": "Int - Wall (4.5\")",
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "start": [
+        32,
+        70
+      ],
+      "end": [
+        32,
+        52
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p2c0-int1#0.0",
+      "thickness_ft": 0.375,
+      "type_in_catalog": false,
+      "function": "interior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 18,
+      "joins": {
+        "start": "j12",
+        "end": "j13"
+      },
+      "label": "Interior partition 2x4",
+      "source": {
+        "mark_id": "p2c0-int1",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    },
+    {
+      "type": "Int - Wall (4.5\")",
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "start": [
+        32,
+        52
+      ],
+      "end": [
+        52,
+        52
+      ],
+      "height_ft": 9,
+      "structural": false,
+      "ngm_id": "p2c0-int2#0.0",
+      "thickness_ft": 0.375,
+      "type_in_catalog": false,
+      "function": "interior",
+      "phase": "new",
+      "base_offset_ft": 0,
+      "length_ft": 20,
+      "joins": {
+        "start": "j13",
+        "end": "j14"
+      },
+      "label": "Interior partition 2x4",
+      "source": {
+        "mark_id": "p2c0-int2",
+        "line_ids": [
+          "line-framing"
+        ],
+        "path_index": 0,
+        "segment_index": 0
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "family": "NGM Window - Fixed",
+      "type": "36\"",
+      "point": [
+        52,
+        42.0417
+      ],
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "host_wall_index": 1,
+      "rotation_deg": 270,
+      "ngm_id": "p1c0-ext#d0",
+      "kind": "window",
+      "offset_along_wall_ft": 27.9583,
+      "width_ft": 3,
+      "height_ft": 4,
+      "sill_ft": 2.6667,
+      "assumed": false,
+      "swing": null,
+      "placement": "spread",
+      "phase": "new",
+      "source": {
+        "mark_id": "p1c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "point_index": 0
+      }
+    },
+    {
+      "family": "NGM Door - Single",
+      "type": "36\"",
+      "point": [
+        22,
+        40
+      ],
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "host_wall_index": 2,
+      "rotation_deg": 180,
+      "ngm_id": "p1c0-door#p0",
+      "kind": "door",
+      "offset_along_wall_ft": 30,
+      "width_ft": 3,
+      "height_ft": 6.6667,
+      "sill_ft": 0,
+      "assumed": false,
+      "swing": "right",
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p1c0-door",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "family": "NGM Door - Single",
+      "type": "36\"",
+      "point": [
+        32,
+        61
+      ],
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "host_wall_index": 4,
+      "rotation_deg": 270,
+      "ngm_id": "p1c0-door#p1",
+      "kind": "door",
+      "offset_along_wall_ft": 9,
+      "width_ft": 3,
+      "height_ft": 6.6667,
+      "sill_ft": 0,
+      "assumed": false,
+      "swing": "right",
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p1c0-door",
+        "line_ids": [],
+        "point_index": 1
+      }
+    },
+    {
+      "family": "NGM Window - Fixed",
+      "type": "36\"",
+      "point": [
+        52,
+        62
+      ],
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "host_wall_index": 1,
+      "rotation_deg": 270,
+      "ngm_id": "p1c0-win#p0",
+      "kind": "window",
+      "offset_along_wall_ft": 8,
+      "width_ft": 3,
+      "height_ft": 4,
+      "sill_ft": 3,
+      "assumed": true,
+      "swing": null,
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p1c0-win",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "family": "NGM Window - Fixed",
+      "type": "36\"",
+      "point": [
+        12,
+        55
+      ],
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "host_wall_index": 3,
+      "rotation_deg": 90,
+      "ngm_id": "p1c0-win#p1",
+      "kind": "window",
+      "offset_along_wall_ft": 15,
+      "width_ft": 3,
+      "height_ft": 4,
+      "sill_ft": 3,
+      "assumed": true,
+      "swing": null,
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p1c0-win",
+        "line_ids": [],
+        "point_index": 1
+      }
+    },
+    {
+      "family": "NGM Window - Fixed",
+      "type": "36\"",
+      "point": [
+        52,
+        42.0417
+      ],
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "host_wall_index": 9,
+      "rotation_deg": 270,
+      "ngm_id": "p2c0-ext#d0",
+      "kind": "window",
+      "offset_along_wall_ft": 27.9583,
+      "width_ft": 3,
+      "height_ft": 4,
+      "sill_ft": 2.6667,
+      "assumed": false,
+      "swing": null,
+      "placement": "spread",
+      "phase": "new",
+      "source": {
+        "mark_id": "p2c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "point_index": 0
+      }
+    },
+    {
+      "family": "NGM Door - Single",
+      "type": "36\"",
+      "point": [
+        22,
+        40
+      ],
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "host_wall_index": 10,
+      "rotation_deg": 180,
+      "ngm_id": "p2c0-door#p0",
+      "kind": "door",
+      "offset_along_wall_ft": 30,
+      "width_ft": 3,
+      "height_ft": 6.6667,
+      "sill_ft": 0,
+      "assumed": false,
+      "swing": "right",
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p2c0-door",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "family": "NGM Door - Single",
+      "type": "36\"",
+      "point": [
+        32,
+        61
+      ],
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "host_wall_index": 12,
+      "rotation_deg": 270,
+      "ngm_id": "p2c0-door#p1",
+      "kind": "door",
+      "offset_along_wall_ft": 9,
+      "width_ft": 3,
+      "height_ft": 6.6667,
+      "sill_ft": 0,
+      "assumed": false,
+      "swing": "right",
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p2c0-door",
+        "line_ids": [],
+        "point_index": 1
+      }
+    },
+    {
+      "family": "NGM Window - Fixed",
+      "type": "36\"",
+      "point": [
+        52,
+        62
+      ],
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "host_wall_index": 9,
+      "rotation_deg": 270,
+      "ngm_id": "p2c0-win#p0",
+      "kind": "window",
+      "offset_along_wall_ft": 8,
+      "width_ft": 3,
+      "height_ft": 4,
+      "sill_ft": 3,
+      "assumed": true,
+      "swing": null,
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p2c0-win",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "family": "NGM Window - Fixed",
+      "type": "36\"",
+      "point": [
+        12,
+        55
+      ],
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "host_wall_index": 11,
+      "rotation_deg": 90,
+      "ngm_id": "p2c0-win#p1",
+      "kind": "window",
+      "offset_along_wall_ft": 15,
+      "width_ft": 3,
+      "height_ft": 4,
+      "sill_ft": 3,
+      "assumed": true,
+      "swing": null,
+      "placement": "marked",
+      "phase": "new",
+      "source": {
+        "mark_id": "p2c0-win",
+        "line_ids": [],
+        "point_index": 1
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Living room LVP flooring",
+      "number": "01",
+      "point": [
+        22,
+        55
+      ],
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "boundary": [
+        [
+          12,
+          70
+        ],
+        [
+          32,
+          70
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          12,
+          40
+        ]
+      ],
+      "area_sf": 600,
+      "source": {
+        "mark_id": "p1c0-floor",
+        "line_ids": [
+          "line-floor"
+        ],
+        "path_index": 0
+      }
+    },
+    {
+      "name": "Bedroom LVP flooring",
+      "number": "02",
+      "point": [
+        22,
+        55
+      ],
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "boundary": [
+        [
+          12,
+          70
+        ],
+        [
+          32,
+          70
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          12,
+          40
+        ]
+      ],
+      "area_sf": 600,
+      "source": {
+        "mark_id": "p2c0-floor",
+        "line_ids": [
+          "line-floor"
+        ],
+        "path_index": 0
+      }
+    }
+  ],
+  "floors": [
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Living room LVP flooring",
+      "phase": "new",
+      "type": "Generic - Floor Finish 1\"",
+      "boundary": [
+        [
+          12,
+          70
+        ],
+        [
+          32,
+          70
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          12,
+          40
+        ]
+      ],
+      "holes": [],
+      "thickness_ft": 0.0833,
+      "thickness_assumed": true,
+      "type_in_catalog": false,
+      "area_sf": 600,
+      "base_offset_ft": 0,
+      "ngm_id": "p1c0-floor#0",
+      "source": {
+        "mark_id": "p1c0-floor",
+        "line_ids": [
+          "line-floor"
+        ],
+        "path_index": 0
+      }
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Slab on grade 4 in",
+      "phase": "new",
+      "type": "SOG - Concrete 6\"",
+      "boundary": [
+        [
+          12,
+          70
+        ],
+        [
+          52,
+          70
+        ],
+        [
+          52,
+          40
+        ],
+        [
+          12,
+          40
+        ]
+      ],
+      "holes": [],
+      "thickness_ft": 0.5,
+      "thickness_assumed": true,
+      "type_in_catalog": true,
+      "area_sf": 1200,
+      "base_offset_ft": 0,
+      "ngm_id": "p1c0-slab#0",
+      "source": {
+        "mark_id": "p1c0-slab",
+        "line_ids": [],
+        "path_index": 0
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Bedroom LVP flooring",
+      "phase": "new",
+      "type": "Generic - Floor Finish 1\"",
+      "boundary": [
+        [
+          12,
+          70
+        ],
+        [
+          32,
+          70
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          12,
+          40
+        ]
+      ],
+      "holes": [],
+      "thickness_ft": 0.0833,
+      "thickness_assumed": true,
+      "type_in_catalog": false,
+      "area_sf": 600,
+      "base_offset_ft": 0,
+      "ngm_id": "p2c0-floor#0",
+      "source": {
+        "mark_id": "p2c0-floor",
+        "line_ids": [
+          "line-floor"
+        ],
+        "path_index": 0
+      }
+    }
+  ],
+  "roofs": [
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Asphalt shingle roof",
+      "phase": "new",
+      "type": "Generic Roof",
+      "boundary": [
+        [
+          11,
+          71
+        ],
+        [
+          53,
+          71
+        ],
+        [
+          53,
+          39
+        ],
+        [
+          11,
+          39
+        ]
+      ],
+      "holes": [],
+      "thickness_ft": 0.75,
+      "thickness_assumed": true,
+      "type_in_catalog": false,
+      "area_sf": 1344,
+      "base_offset_ft": 9,
+      "ngm_id": "p2c0-roof#0",
+      "source": {
+        "mark_id": "p2c0-roof",
+        "line_ids": [
+          "line-roof"
+        ],
+        "path_index": 0
+      },
+      "pitch_rise_per_12": 6,
+      "slope_deg": 26.57,
+      "sloped_area_sf": 1502.64
+    }
+  ],
+  "components": [
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        20,
+        62
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p1c0-lights#0",
+      "source": {
+        "mark_id": "p1c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 0
+      }
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        42,
+        62
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p1c0-lights#1",
+      "source": {
+        "mark_id": "p1c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 1
+      }
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        20,
+        48
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p1c0-lights#2",
+      "source": {
+        "mark_id": "p1c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 2
+      }
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        42,
+        46
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p1c0-lights#3",
+      "source": {
+        "mark_id": "p1c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 3
+      }
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Duplex outlets",
+      "phase": "new",
+      "category": "Electrical Fixtures",
+      "family_hint": "Duplex receptacle",
+      "point": [
+        13,
+        65
+      ],
+      "elevation_ft": 1.5,
+      "rotation_deg": 0,
+      "ngm_id": "p1c0-outlets#0",
+      "source": {
+        "mark_id": "p1c0-outlets",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Duplex outlets",
+      "phase": "new",
+      "category": "Electrical Fixtures",
+      "family_hint": "Duplex receptacle",
+      "point": [
+        51,
+        45
+      ],
+      "elevation_ft": 1.5,
+      "rotation_deg": 0,
+      "ngm_id": "p1c0-outlets#1",
+      "source": {
+        "mark_id": "p1c0-outlets",
+        "line_ids": [],
+        "point_index": 1
+      }
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Toilet",
+      "phase": "new",
+      "category": "Plumbing Fixtures",
+      "family_hint": "Toilet",
+      "point": [
+        47,
+        48
+      ],
+      "elevation_ft": 0,
+      "rotation_deg": 0,
+      "ngm_id": "p1c0-wc#0",
+      "source": {
+        "mark_id": "p1c0-wc",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        20,
+        62
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p2c0-lights#0",
+      "source": {
+        "mark_id": "p2c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 0
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        42,
+        62
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p2c0-lights#1",
+      "source": {
+        "mark_id": "p2c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 1
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        20,
+        48
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p2c0-lights#2",
+      "source": {
+        "mark_id": "p2c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 2
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Recessed lights",
+      "phase": "new",
+      "category": "Lighting Fixtures",
+      "family_hint": "Recessed light",
+      "point": [
+        42,
+        46
+      ],
+      "elevation_ft": 9,
+      "rotation_deg": 0,
+      "ngm_id": "p2c0-lights#3",
+      "source": {
+        "mark_id": "p2c0-lights",
+        "line_ids": [
+          "line-lights"
+        ],
+        "point_index": 3
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Duplex outlets",
+      "phase": "new",
+      "category": "Electrical Fixtures",
+      "family_hint": "Duplex receptacle",
+      "point": [
+        13,
+        65
+      ],
+      "elevation_ft": 1.5,
+      "rotation_deg": 0,
+      "ngm_id": "p2c0-outlets#0",
+      "source": {
+        "mark_id": "p2c0-outlets",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Duplex outlets",
+      "phase": "new",
+      "category": "Electrical Fixtures",
+      "family_hint": "Duplex receptacle",
+      "point": [
+        51,
+        45
+      ],
+      "elevation_ft": 1.5,
+      "rotation_deg": 0,
+      "ngm_id": "p2c0-outlets#1",
+      "source": {
+        "mark_id": "p2c0-outlets",
+        "line_ids": [],
+        "point_index": 1
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Toilet",
+      "phase": "new",
+      "category": "Plumbing Fixtures",
+      "family_hint": "Toilet",
+      "point": [
+        47,
+        48
+      ],
+      "elevation_ft": 0,
+      "rotation_deg": 0,
+      "ngm_id": "p2c0-wc#0",
+      "source": {
+        "mark_id": "p2c0-wc",
+        "line_ids": [],
+        "point_index": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Base cabinets",
+      "phase": "new",
+      "kind": "line",
+      "edgeKind": null,
+      "linear": "base-cabinet",
+      "polyline": [
+        [
+          33,
+          69
+        ],
+        [
+          51,
+          69
+        ]
+      ],
+      "elevation_ft": 0,
+      "length_ft": 18,
+      "ngm_id": "p1c0-cab#0",
+      "source": {
+        "mark_id": "p1c0-cab",
+        "line_ids": [],
+        "path_index": 0
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Base cabinets",
+      "phase": "new",
+      "kind": "line",
+      "edgeKind": null,
+      "linear": "base-cabinet",
+      "polyline": [
+        [
+          33,
+          69
+        ],
+        [
+          51,
+          69
+        ]
+      ],
+      "elevation_ft": 0,
+      "length_ft": 18,
+      "ngm_id": "p2c0-cab#0",
+      "source": {
+        "mark_id": "p2c0-cab",
+        "line_ids": [],
+        "path_index": 0
+      }
+    },
+    {
+      "level": "Level 2",
+      "sheet": 2,
+      "sheet_key": "plan-a:2",
+      "plan_id": "plan-a",
+      "label": "Eave fascia",
+      "phase": "new",
+      "kind": "edge",
+      "edgeKind": "eave",
+      "linear": "fascia",
+      "polyline": [
+        [
+          11,
+          39
+        ],
+        [
+          53,
+          39
+        ]
+      ],
+      "heights_ft": [
+        9,
+        9
+      ],
+      "elevation_ft": 9,
+      "length_ft": 42,
+      "ngm_id": "p2c0-eave#0",
+      "source": {
+        "mark_id": "p2c0-eave",
+        "line_ids": [],
+        "path_index": 0
+      }
+    }
+  ],
+  "joins": [
+    {
+      "id": "j1",
+      "level": "Level 1",
+      "point": [
+        12,
+        70
+      ],
+      "walls": [
+        0,
+        3
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j2",
+      "level": "Level 1",
+      "point": [
+        52,
+        70
+      ],
+      "walls": [
+        0,
+        1
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j3",
+      "level": "Level 1",
+      "point": [
+        52,
+        40
+      ],
+      "walls": [
+        1,
+        2
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j4",
+      "level": "Level 1",
+      "point": [
+        12,
+        40
+      ],
+      "walls": [
+        2,
+        3
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j5",
+      "level": "Level 1",
+      "point": [
+        32,
+        70
+      ],
+      "walls": [
+        4,
+        0
+      ],
+      "kind": "tee"
+    },
+    {
+      "id": "j6",
+      "level": "Level 1",
+      "point": [
+        32,
+        52
+      ],
+      "walls": [
+        4,
+        5
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j7",
+      "level": "Level 1",
+      "point": [
+        52,
+        52
+      ],
+      "walls": [
+        5,
+        1
+      ],
+      "kind": "tee"
+    },
+    {
+      "id": "j8",
+      "level": "Level 2",
+      "point": [
+        12,
+        70
+      ],
+      "walls": [
+        8,
+        11
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j9",
+      "level": "Level 2",
+      "point": [
+        52,
+        70
+      ],
+      "walls": [
+        8,
+        9
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j10",
+      "level": "Level 2",
+      "point": [
+        52,
+        40
+      ],
+      "walls": [
+        9,
+        10
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j11",
+      "level": "Level 2",
+      "point": [
+        12,
+        40
+      ],
+      "walls": [
+        10,
+        11
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j12",
+      "level": "Level 2",
+      "point": [
+        32,
+        70
+      ],
+      "walls": [
+        12,
+        8
+      ],
+      "kind": "tee"
+    },
+    {
+      "id": "j13",
+      "level": "Level 2",
+      "point": [
+        32,
+        52
+      ],
+      "walls": [
+        12,
+        13
+      ],
+      "kind": "corner"
+    },
+    {
+      "id": "j14",
+      "level": "Level 2",
+      "point": [
+        52,
+        52
+      ],
+      "walls": [
+        13,
+        9
+      ],
+      "kind": "tee"
+    }
+  ],
+  "sheets": [
+    {
+      "page_number": 1,
+      "level": "Level 1",
+      "plan_id": "plan-a",
+      "sheet_key": "plan-a:1"
+    },
+    {
+      "page_number": 2,
+      "level": "Level 2",
+      "plan_id": "plan-a",
+      "sheet_key": "plan-a:2"
+    }
+  ],
+  "issues": [
+    {
+      "code": "position_assumed",
+      "message": "\"Exterior wall 2x6 ground floor\" deducts this opening from its wall without saying where: it was spread along the wall.",
+      "ngm_id": "p1c0-ext#d0",
+      "level": "Level 1",
+      "point": [
+        52,
+        42.0417
+      ],
+      "source": {
+        "mark_id": "p1c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "point_index": 0
+      }
+    },
+    {
+      "code": "assumed_size",
+      "message": "Window \"Window\" has no size in its words: a typical 36\" x 48\" was used.",
+      "ngm_id": "p1c0-win#p0",
+      "level": "Level 1",
+      "point": [
+        52,
+        62
+      ],
+      "source": {
+        "mark_id": "p1c0-win",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "code": "assumed_size",
+      "message": "Window \"Window\" has no size in its words: a typical 36\" x 48\" was used.",
+      "ngm_id": "p1c0-win#p1",
+      "level": "Level 1",
+      "point": [
+        12,
+        55
+      ],
+      "source": {
+        "mark_id": "p1c0-win",
+        "line_ids": [],
+        "point_index": 1
+      }
+    },
+    {
+      "code": "opening_not_on_wall",
+      "message": "Window \"Window\" is on no wall: it was not exported as a fixture.",
+      "ngm_id": "p1c0-win#p2",
+      "level": "Level 1",
+      "point": [
+        82,
+        0
+      ],
+      "source": {
+        "mark_id": "p1c0-win",
+        "line_ids": [],
+        "point_index": 2
+      }
+    },
+    {
+      "code": "position_assumed",
+      "message": "\"Exterior wall 2x6 upper floor\" deducts this opening from its wall without saying where: it was spread along the wall.",
+      "ngm_id": "p2c0-ext#d0",
+      "level": "Level 2",
+      "point": [
+        52,
+        42.0417
+      ],
+      "source": {
+        "mark_id": "p2c0-ext",
+        "line_ids": [
+          "line-framing"
+        ],
+        "point_index": 0
+      }
+    },
+    {
+      "code": "assumed_size",
+      "message": "Window \"Window\" has no size in its words: a typical 36\" x 48\" was used.",
+      "ngm_id": "p2c0-win#p0",
+      "level": "Level 2",
+      "point": [
+        52,
+        62
+      ],
+      "source": {
+        "mark_id": "p2c0-win",
+        "line_ids": [],
+        "point_index": 0
+      }
+    },
+    {
+      "code": "assumed_size",
+      "message": "Window \"Window\" has no size in its words: a typical 36\" x 48\" was used.",
+      "ngm_id": "p2c0-win#p1",
+      "level": "Level 2",
+      "point": [
+        12,
+        55
+      ],
+      "source": {
+        "mark_id": "p2c0-win",
+        "line_ids": [],
+        "point_index": 1
+      }
+    },
+    {
+      "code": "opening_not_on_wall",
+      "message": "Window \"Window\" is on no wall: it was not exported as a fixture.",
+      "ngm_id": "p2c0-win#p2",
+      "level": "Level 2",
+      "point": [
+        82,
+        0
+      ],
+      "source": {
+        "mark_id": "p2c0-win",
+        "line_ids": [],
+        "point_index": 2
+      }
+    }
+  ]
+}
