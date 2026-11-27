@@ -1144,18 +1144,34 @@
     "phases": {
       "type": "array",
       "minItems": 1,
+      "description": "The project's phases in order, earliest first (Revit phases). Elements name them in phase_created / phase_demolished; the plugin maps by name.",
       "items": {
         "type": "object",
         "required": [
+          "id",
           "name",
-          "order"
+          "sequence"
         ],
         "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The HUB's project phase id; null = a default phase the project has not saved yet."
+          },
           "name": {
             "$ref": "#/$defs/phase_name"
           },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0-based position in time."
+          },
           "order": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based position (sequence + 1), kept for readers of the first draft."
           }
         }
       }
@@ -1384,10 +1400,9 @@
       }
     },
     "phase_name": {
-      "enum": [
-        "Existing",
-        "New Construction"
-      ]
+      "type": "string",
+      "minLength": 1,
+      "description": "A project phase's name, one of phases[].name (defaults: Existing, New Construction)."
     },
     "revit_common": {
       "type": "object",
@@ -1404,13 +1419,19 @@
           "description": "The Revit category the element is created in (family-map rules match on it)."
         },
         "phase_created": {
-          "$ref": "#/$defs/phase_name"
+          "$ref": "#/$defs/phase_name",
+          "description": "The phase it is created in."
         },
         "phase_demolished": {
-          "enum": [
-            "New Construction",
-            null
-          ]
+          "oneOf": [
+            {
+              "$ref": "#/$defs/phase_name"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The phase it is demolished in, after phase_created; null = it stays."
         },
         "concept_ids": {
           "type": "array",

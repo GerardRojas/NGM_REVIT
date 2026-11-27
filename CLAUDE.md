@@ -284,10 +284,15 @@ Schema completo en `manifests/_schema.json`. Estructura:
 Lo produce el **HUB**: estimador > pestaña **3D View** > Export > "Revit exchange (.ngm.json)". Sale de
 las marcas del take-off que estan VISIBLES en ese momento (aislamiento, ojos de nivel y de capa, capas
 Demolition/Existing). Schema: `manifests/ngm-model-2.schema.json` (draft 2020-12); ejemplo:
-`manifests/examples/ngm-model-2.example.json`; **auditoria contra la API de Revit** (cada entrada de
+`manifests/examples/ngm-model-2.example.json` (y `ngm-model-2.phases.example.json`, 3 fases); **auditoria contra la API de Revit** (cada entrada de
 `Wall.Create`, `NewFamilyInstance`, `Floor.Create`, `NewFootPrintRoof`, `NewRoom`... -> su campo, o el
 default que se uso): `manifests/ngm-model-2.md`. La copia de referencia vive junto al exportador en el HUB
 (`apps/hub-vite/src/features/estimator/`); si cambia alla, se copia aca.
+- **Fases (estilo Revit):** `phases[] {id, name, sequence}` en orden, nombres libres (default Existing, New
+  Construction); cada elemento trae `phase_created` y `phase_demolished` por NOMBRE (demolished debe quedar
+  despues de created; null = se queda). `phase` legado (new/demo/existing) sigue. `show_complete` no muestra lo
+  demolido en la fase vista o antes. **La API de Revit NO puede crear fases:** el plugin mapea por nombre y el
+  usuario agrega las que falten en Manage > Phases.
 
 - **Es un SUPERSET de `plan2revit/1`** (`GET /takeoff/plans/{id}/revit-manifest` del API): `meta`, `levels`,
   `walls`, `fixtures`, `rooms`, `floors` y `sheets` conservan claves y significado; `meta.source` sigue

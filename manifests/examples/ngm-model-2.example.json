@@ -3007,11 +3007,15 @@
   },
   "phases": [
     {
+      "id": "ph-0001",
       "name": "Existing",
+      "sequence": 0,
       "order": 1
     },
     {
+      "id": "ph-0002",
       "name": "New Construction",
+      "sequence": 1,
       "order": 2
     }
   ],

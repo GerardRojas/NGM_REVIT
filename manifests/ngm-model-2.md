@@ -23,7 +23,7 @@ Heights: `levels[].elevation_ft` plus each element's offset.
 | WallLocationLine | `location_line` = `wall_centerline` | the takeoff traces centerlines (assumed) |
 | Function | `function` exterior, interior, foundation, retaining, unknown | its words, else the outer-ring test; unknown is flagged |
 | Room Bounding | `room_bounding` | true except foundation and retaining |
-| Phase Created / Demolished | `phase_created`, `phase_demolished` | the mark's phase: new, demo (Existing then New Construction), existing |
+| Phase Created / Demolished | `phase_created`, `phase_demolished` (names from `phases[]`; the legacy `phase` new/demo/existing stays) | the mark's created / demolished phase; demolished is null when it stays |
 
 ## Doors and windows: `NewFamilyInstance(point, symbol, host, level, NonStructural)`
 
@@ -93,7 +93,18 @@ Heights: `levels[].elevation_ft` plus each element's offset.
 | units | `project.units` = ft | fixed |
 | base point / survey point | `project.base_point` | the sheet's corner (assumed) |
 | true north | `project.true_north_deg` = 0 | up the sheet (assumed) |
-| phases | `phases[]` Existing, New Construction | fixed |
+| phases | `phases[] {id, name, sequence}` (+ `order` = sequence + 1, first draft) | the project's phases, earliest first; free names (defaults Existing, New Construction); `id` null = default not saved yet |
+
+### Phase semantics (Revit)
+
+- An element is created in `phase_created` and optionally demolished in `phase_demolished`, which must come
+  after it in `phases[]` order. Seen from a viewed phase: before its creation or after its demolition it is
+  not there; in the phase it is demolished it is drawn as demolished; otherwise existing or new.
+- `show_complete` follows Revit: elements demolished in the viewed phase (or before) are NOT shown.
+- The Revit API cannot create phases. The plugin maps `phases[].name` to the project's phases by name. A phase
+  the project lacks is not created: the user adds it in Manage > Phases (the plugin lists the missing names).
+- Legacy `phase` (new, demo, existing) is still required and kept for v1 readers; readers of phases use
+  `phase_created` / `phase_demolished`.
 
 ## Updating instead of duplicating
 
