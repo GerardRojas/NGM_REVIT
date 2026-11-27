@@ -1,0 +1,783 @@
+{
+  "version": "ngm-family-map/1",
+  "id": "ngm-default",
+  "name": "NGM default family map",
+  "revision": "2026-11-27",
+  "organization_id": null,
+  "rules": [
+    {
+      "id": "concept-wood-framing",
+      "tier": "concept",
+      "match": {
+        "collection": "walls",
+        "concept_codes": [
+          "06 11 00"
+        ]
+      },
+      "target": {
+        "create": "wall",
+        "revit_category": "Walls",
+        "family": "Basic Wall",
+        "type": null,
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "thickness_ft"
+      },
+      "note": "Walls priced as wood framing: a wood stud type of the wall's thickness."
+    },
+    {
+      "id": "concept-recessed-light",
+      "tier": "concept",
+      "match": {
+        "collection": "components",
+        "concept_codes": [
+          "26 51 00"
+        ]
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Lighting Fixtures",
+        "family": "NGM Light - Recessed",
+        "type": "6 in",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "door-single-30x80",
+      "tier": "parametric",
+      "match": {
+        "collection": "fixtures",
+        "revit_category": "Doors",
+        "kind": "door",
+        "params": {
+          "type_params.width_ft": {
+            "min": 2.4,
+            "max": 2.7
+          }
+        }
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Doors",
+        "family": "NGM Door - Single",
+        "type": "30x80",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "type_params.width_ft",
+        "Height": "type_params.height_ft",
+        "Mark": "mark"
+      }
+    },
+    {
+      "id": "door-single-32x80",
+      "tier": "parametric",
+      "match": {
+        "collection": "fixtures",
+        "revit_category": "Doors",
+        "kind": "door",
+        "params": {
+          "type_params.width_ft": {
+            "min": 2.7,
+            "max": 2.95
+          }
+        }
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Doors",
+        "family": "NGM Door - Single",
+        "type": "32x80",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "type_params.width_ft",
+        "Height": "type_params.height_ft",
+        "Mark": "mark"
+      }
+    },
+    {
+      "id": "door-single-36x80",
+      "tier": "parametric",
+      "match": {
+        "collection": "fixtures",
+        "revit_category": "Doors",
+        "kind": "door",
+        "params": {
+          "type_params.width_ft": {
+            "min": 2.95,
+            "max": 3.1
+          }
+        }
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Doors",
+        "family": "NGM Door - Single",
+        "type": "36x80",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "type_params.width_ft",
+        "Height": "type_params.height_ft",
+        "Mark": "mark"
+      }
+    },
+    {
+      "id": "door-double",
+      "tier": "parametric",
+      "match": {
+        "collection": "fixtures",
+        "revit_category": "Doors",
+        "kind": "door",
+        "params": {
+          "type_params.width_ft": {
+            "min": 4,
+            "max": 6.5
+          }
+        }
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Doors",
+        "family": "NGM Door - Double",
+        "type": null,
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "type_params.width_ft",
+        "Height": "type_params.height_ft",
+        "Mark": "mark"
+      }
+    },
+    {
+      "id": "window-fixed",
+      "tier": "parametric",
+      "match": {
+        "collection": "fixtures",
+        "revit_category": "Windows",
+        "kind": "window",
+        "params": {
+          "type_params.width_ft": {
+            "min": 1,
+            "max": 8
+          }
+        }
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Windows",
+        "family": "NGM Window - Fixed",
+        "type": null,
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "type_params.width_ft",
+        "Height": "type_params.height_ft",
+        "Sill Height": "sill_ft",
+        "Mark": "mark"
+      }
+    },
+    {
+      "id": "wall-ext-2x6",
+      "tier": "parametric",
+      "match": {
+        "collection": "walls",
+        "function": "exterior",
+        "params": {
+          "thickness_ft": {
+            "min": 0.5,
+            "max": 0.6
+          }
+        }
+      },
+      "target": {
+        "create": "wall",
+        "revit_category": "Walls",
+        "family": "Basic Wall",
+        "type": "Ext - Wood Stud 2x6",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "thickness_ft"
+      }
+    },
+    {
+      "id": "wall-int-2x4",
+      "tier": "parametric",
+      "match": {
+        "collection": "walls",
+        "function": "interior",
+        "params": {
+          "thickness_ft": {
+            "min": 0.33,
+            "max": 0.42
+          }
+        }
+      },
+      "target": {
+        "create": "wall",
+        "revit_category": "Walls",
+        "family": "Basic Wall",
+        "type": "Int - Wood Stud 2x4",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "thickness_ft"
+      }
+    },
+    {
+      "id": "slab-on-grade",
+      "tier": "parametric",
+      "match": {
+        "collection": "floors",
+        "params": {
+          "thickness_ft": {
+            "min": 0.33,
+            "max": 0.7
+          }
+        }
+      },
+      "target": {
+        "create": "floor",
+        "revit_category": "Floors",
+        "family": "Floor",
+        "type": "SOG - Concrete 6\"",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Default Thickness": "thickness_ft",
+        "Height Offset From Level": "offset_ft"
+      }
+    },
+    {
+      "id": "pipe",
+      "tier": "parametric",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Pipes"
+      },
+      "target": {
+        "create": "pipe",
+        "revit_category": "Pipes",
+        "family": "Pipe Types",
+        "type": "Standard",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Diameter": "mep.diameter_ft",
+        "System Type": "mep.system_type"
+      }
+    },
+    {
+      "id": "duct",
+      "tier": "parametric",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Ducts"
+      },
+      "target": {
+        "create": "duct",
+        "revit_category": "Ducts",
+        "family": "Rectangular Duct",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Width": "mep.width_ft",
+        "Height": "mep.height_ft",
+        "Diameter": "mep.diameter_ft",
+        "System Type": "mep.system_type"
+      }
+    },
+    {
+      "id": "conduit",
+      "tier": "parametric",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Conduits"
+      },
+      "target": {
+        "create": "conduit",
+        "revit_category": "Conduits",
+        "family": "Conduit with Fittings",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Diameter(Trade Size)": "mep.diameter_ft"
+      }
+    },
+    {
+      "id": "base-cabinet-run",
+      "tier": "parametric",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Casework",
+        "kind": "base-cabinet"
+      },
+      "target": {
+        "create": "line_based_instance",
+        "revit_category": "Casework",
+        "family": "NGM Base Cabinet Run",
+        "type": "24 in",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "walls-walls-generic",
+      "tier": "category",
+      "match": {
+        "collection": "walls",
+        "revit_category": "Walls"
+      },
+      "target": {
+        "create": "wall",
+        "revit_category": "Walls",
+        "family": "Basic Wall",
+        "type": "Generic - 6\"",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "thickness_ft"
+      }
+    },
+    {
+      "id": "fixtures-doors-generic",
+      "tier": "category",
+      "match": {
+        "collection": "fixtures",
+        "revit_category": "Doors"
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Doors",
+        "family": "NGM Door - Single",
+        "type": null,
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "type_params.width_ft",
+        "Height": "type_params.height_ft",
+        "Mark": "mark"
+      }
+    },
+    {
+      "id": "fixtures-windows-generic",
+      "tier": "category",
+      "match": {
+        "collection": "fixtures",
+        "revit_category": "Windows"
+      },
+      "target": {
+        "create": "hosted_instance",
+        "revit_category": "Windows",
+        "family": "NGM Window - Fixed",
+        "type": null,
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Width": "type_params.width_ft",
+        "Height": "type_params.height_ft",
+        "Sill Height": "sill_ft",
+        "Mark": "mark"
+      }
+    },
+    {
+      "id": "floors-floors-generic",
+      "tier": "category",
+      "match": {
+        "collection": "floors",
+        "revit_category": "Floors"
+      },
+      "target": {
+        "create": "floor",
+        "revit_category": "Floors",
+        "family": "Floor",
+        "type": "Generic 12\"",
+        "type_strategy": "match_or_duplicate"
+      },
+      "bindings": {
+        "Default Thickness": "thickness_ft",
+        "Height Offset From Level": "offset_ft"
+      }
+    },
+    {
+      "id": "ceilings-ceilings-generic",
+      "tier": "category",
+      "match": {
+        "collection": "ceilings",
+        "revit_category": "Ceilings"
+      },
+      "target": {
+        "create": "ceiling",
+        "revit_category": "Ceilings",
+        "family": "Compound Ceiling",
+        "type": "Generic",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Height Offset From Level": "offset_ft"
+      }
+    },
+    {
+      "id": "roofs-roofs-generic",
+      "tier": "category",
+      "match": {
+        "collection": "roofs",
+        "revit_category": "Roofs"
+      },
+      "target": {
+        "create": "footprint_roof",
+        "revit_category": "Roofs",
+        "family": "Basic Roof",
+        "type": "Generic - 9\"",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Base Offset From Level": "offset_ft"
+      }
+    },
+    {
+      "id": "rooms-rooms-generic",
+      "tier": "category",
+      "match": {
+        "collection": "rooms",
+        "revit_category": "Rooms"
+      },
+      "target": {
+        "create": "room",
+        "revit_category": "Rooms",
+        "family": null,
+        "type": null
+      },
+      "bindings": {
+        "Name": "name",
+        "Number": "number",
+        "Limit Offset": "limit_offset_ft"
+      }
+    },
+    {
+      "id": "components-lighting-fixtures-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Lighting Fixtures"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Lighting Fixtures",
+        "family": "NGM Generic Light",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-lighting-devices-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Lighting Devices"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Lighting Devices",
+        "family": "NGM Generic Switch",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-electrical-fixtures-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Electrical Fixtures"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Electrical Fixtures",
+        "family": "NGM Generic Receptacle",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-data-devices-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Data Devices"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Data Devices",
+        "family": "NGM Generic Data Outlet",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-communication-devices-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Communication Devices"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Communication Devices",
+        "family": "NGM Generic Speaker",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-fire-alarm-devices-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Fire Alarm Devices"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Fire Alarm Devices",
+        "family": "NGM Generic Detector",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-sprinklers-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Sprinklers"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Sprinklers",
+        "family": "NGM Generic Sprinkler",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-air-terminals-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Air Terminals"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Air Terminals",
+        "family": "NGM Generic Diffuser",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-mechanical-equipment-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Mechanical Equipment"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Mechanical Equipment",
+        "family": "NGM Generic Fan",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-plumbing-fixtures-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Plumbing Fixtures"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Plumbing Fixtures",
+        "family": "NGM Generic Plumbing Fixture",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "components-generic-models-generic",
+      "tier": "category",
+      "match": {
+        "collection": "components",
+        "revit_category": "Generic Models"
+      },
+      "target": {
+        "create": "point_instance",
+        "revit_category": "Generic Models",
+        "family": "NGM Generic Marker",
+        "type": "Default",
+        "type_strategy": "use"
+      },
+      "bindings": {
+        "Elevation from Level": "offset_from_level_ft"
+      }
+    },
+    {
+      "id": "lines-pipes-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Pipes"
+      },
+      "target": {
+        "create": "pipe",
+        "revit_category": "Pipes",
+        "family": "Pipe Types",
+        "type": "Default",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "lines-ducts-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Ducts"
+      },
+      "target": {
+        "create": "duct",
+        "revit_category": "Ducts",
+        "family": "Rectangular Duct",
+        "type": "Default",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "lines-conduits-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Conduits"
+      },
+      "target": {
+        "create": "conduit",
+        "revit_category": "Conduits",
+        "family": "Conduit with Fittings",
+        "type": "Default",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "lines-casework-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Casework"
+      },
+      "target": {
+        "create": "line_based_instance",
+        "revit_category": "Casework",
+        "family": "NGM Generic Casework Run",
+        "type": "Default",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "lines-railings-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Railings"
+      },
+      "target": {
+        "create": "line_based_instance",
+        "revit_category": "Railings",
+        "family": "NGM Generic Railing Run",
+        "type": "Default",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "lines-structural-foundations-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Structural Foundations"
+      },
+      "target": {
+        "create": "line_based_instance",
+        "revit_category": "Structural Foundations",
+        "family": "NGM Generic Footing Run",
+        "type": "Default",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "lines-generic-models-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Generic Models"
+      },
+      "target": {
+        "create": "line_based_instance",
+        "revit_category": "Generic Models",
+        "family": "NGM Generic Linear",
+        "type": "Default",
+        "type_strategy": "use"
+      }
+    },
+    {
+      "id": "lines-lines-generic",
+      "tier": "category",
+      "match": {
+        "collection": "lines",
+        "revit_category": "Lines"
+      },
+      "target": {
+        "create": "model_line",
+        "revit_category": "Lines",
+        "family": null,
+        "type": null,
+        "type_strategy": "use"
+      }
+    }
+  ]
+}

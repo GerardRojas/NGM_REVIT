@@ -2,64 +2,247 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ngmanagements.com/schemas/ngm-model-2.schema.json",
   "title": "NGM Model Exchange v2",
-  "description": "What the NGM HUB 3D View exports for Revit (Export > Revit exchange, .ngm.json): the visible takeoff marks as walls, doors and windows, floors, roofs, rooms, components and linear items. A SUPERSET of plan2revit/1 (NGM_FastAPI GET /takeoff/plans/{id}/revit-manifest): meta, levels, walls, fixtures, rooms, floors and sheets keep their keys and meanings, so a v1 reader still works. Units: decimal feet. X right, Y up, origin at the bottom-left corner of each sheet's page; heights come from the level's elevation_ft plus each element's offset. Unknown keys are allowed (forward compatible).",
+  "description": "What the NGM HUB 3D View exports for Revit (Export > Revit exchange, .ngm.json): the visible takeoff marks as walls, doors and windows, floors, roofs, rooms, components and linear items. A SUPERSET of plan2revit/1 (NGM_FastAPI GET /takeoff/plans/{id}/revit-manifest): meta, levels, walls, fixtures, rooms, floors and sheets keep their keys and meanings, so a v1 reader still works. Units: decimal feet. X right, Y up, origin at the bottom-left corner of each sheet's page; heights come from the level's elevation_ft plus each element's offset. Unknown keys are allowed (forward compatible). The Revit audit (each creation-call input -> field, or default + issue) is NGM_REVIT manifests/ngm-model-2.md; element-to-family resolution is ngm-family-map/1.",
   "type": "object",
-  "required": ["meta", "levels", "walls", "fixtures", "rooms", "floors", "roofs", "components", "lines", "joins", "sheets", "issues"],
+  "required": [
+    "meta",
+    "levels",
+    "walls",
+    "fixtures",
+    "rooms",
+    "floors",
+    "roofs",
+    "components",
+    "lines",
+    "joins",
+    "sheets",
+    "issues",
+    "ceilings",
+    "project",
+    "phases",
+    "concepts"
+  ],
   "properties": {
     "meta": {
       "type": "object",
-      "required": ["project_name", "project_type", "created_by", "version", "source", "units", "coordinate_system", "estimate", "exported_at", "exported_by"],
+      "required": [
+        "project_name",
+        "project_type",
+        "created_by",
+        "version",
+        "source",
+        "units",
+        "coordinate_system",
+        "estimate",
+        "exported_at",
+        "exported_by",
+        "revision",
+        "previous_revision"
+      ],
       "properties": {
-        "project_name": { "type": "string" },
-        "project_type": { "enum": ["residential", "commercial", "industrial"] },
-        "created_by": { "enum": ["manual", "ocr_tool", "web_configurator"], "description": "v1 enum; the HUB 3D View writes web_configurator." },
-        "version": { "const": "ngm-model/2" },
-        "compatible_with": { "type": "array", "items": { "type": "string" }, "description": "Older versions whose readers still work: [\"plan2revit/1\"]." },
-        "producer": { "type": "string", "description": "ngm-hub/3d-view" },
-        "source": { "const": "takeoff_marks" },
-        "units": { "const": "ft" },
+        "project_name": {
+          "type": "string"
+        },
+        "project_type": {
+          "enum": [
+            "residential",
+            "commercial",
+            "industrial"
+          ]
+        },
+        "created_by": {
+          "enum": [
+            "manual",
+            "ocr_tool",
+            "web_configurator"
+          ],
+          "description": "v1 enum; the HUB 3D View writes web_configurator."
+        },
+        "version": {
+          "const": "ngm-model/2"
+        },
+        "compatible_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Older versions whose readers still work: [\"plan2revit/1\"]."
+        },
+        "producer": {
+          "type": "string",
+          "description": "ngm-hub/3d-view"
+        },
+        "source": {
+          "type": "object",
+          "description": "An object as in plan2revit/1 (merged: {sheets}; per sheet: {engine, scale, pt_per_ft, ...}), so a v1 reader of meta.source.* keeps working.",
+          "required": [
+            "engine",
+            "sheets"
+          ],
+          "properties": {
+            "engine": {
+              "const": "takeoff_marks"
+            },
+            "sheets": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "description": "Page numbers exported, as plan2revit/1 merged manifests."
+            },
+            "plan_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "units": {
+          "const": "ft"
+        },
         "coordinate_system": {
           "type": "object",
-          "required": ["origin", "y_up", "note"],
+          "required": [
+            "origin",
+            "y_up",
+            "note"
+          ],
           "properties": {
-            "origin": { "const": "sheet_bottom_left" },
-            "y_up": { "const": true },
-            "reference_sheet": { "type": ["string", "null"], "description": "The sheet whose page corner is the origin when several sheets are exported (they keep the 3D View's registration on page middles)." },
-            "note": { "type": "string" }
+            "origin": {
+              "const": "sheet_bottom_left"
+            },
+            "y_up": {
+              "const": true
+            },
+            "reference_sheet": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The sheet whose page corner is the origin when several sheets are exported (they keep the 3D View's registration on page middles)."
+            },
+            "note": {
+              "type": "string"
+            }
           }
         },
         "estimate": {
           "type": "object",
-          "required": ["id", "name"],
-          "properties": { "id": { "type": "string" }, "name": { "type": "string" } }
-        },
-        "exported_at": { "type": "string", "description": "ISO 8601 date-time" },
-        "exported_by": { "type": ["string", "null"], "description": "The exporting user's id. Never an email." },
-        "scope": {
-          "type": "object",
-          "required": ["pieces", "isolated", "levels", "phases"],
+          "required": [
+            "id",
+            "name"
+          ],
           "properties": {
-            "pieces": { "type": "integer", "minimum": 0 },
-            "isolated": { "type": "boolean" },
-            "levels": { "type": "array", "items": { "type": "string" } },
-            "phases": { "type": "array", "items": { "$ref": "#/$defs/phase" } }
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
           }
         },
-        "source_sheets": { "type": "array", "items": { "type": "integer" } }
+        "exported_at": {
+          "type": "string",
+          "description": "ISO 8601 date-time"
+        },
+        "exported_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The exporting user's id. Never an email."
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "pieces",
+            "isolated",
+            "levels",
+            "phases"
+          ],
+          "properties": {
+            "pieces": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "isolated": {
+              "type": "boolean"
+            },
+            "levels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "phases": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/phase"
+              }
+            }
+          }
+        },
+        "revision": {
+          "type": "string",
+          "description": "A hash of the exported content (not the time or the user): the same marks give the same revision."
+        },
+        "previous_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The revision this device last exported for the estimate: the plugin updates the elements with the same ngm_id instead of duplicating."
+        },
+        "family_map_hint": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "id",
+            "version"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "description": "An organisation's own ngm-family-map/1, when it has one; null = the plugin's default map."
+        }
       }
     },
     "levels": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "elevation_ft"],
+        "required": [
+          "name",
+          "elevation_ft"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "elevation_ft": { "type": "number" },
-          "height_ft": { "type": "number" },
-          "source": { "type": "string" },
-          "assumed": { "type": "boolean" },
-          "stacked": { "type": "boolean", "description": "false: a site plan or the Unassigned slot, not part of the stack." }
+          "name": {
+            "type": "string"
+          },
+          "elevation_ft": {
+            "type": "number"
+          },
+          "height_ft": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          },
+          "assumed": {
+            "type": "boolean"
+          },
+          "stacked": {
+            "type": "boolean",
+            "description": "false: a site plan or the Unassigned slot, not part of the stack."
+          }
         }
       }
     },
@@ -67,32 +250,176 @@
       "type": "array",
       "description": "One wall per straight segment of a wall mark; start and end on its centreline.",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/located" }],
+        "allOf": [
+          {
+            "$ref": "#/$defs/located"
+          },
+          {
+            "$ref": "#/$defs/revit_common"
+          }
+        ],
         "type": "object",
-        "required": ["type", "level", "start", "end", "height_ft", "structural", "ngm_id", "thickness_ft", "phase", "base_offset_ft", "joins", "source"],
+        "required": [
+          "type",
+          "level",
+          "start",
+          "end",
+          "height_ft",
+          "structural",
+          "ngm_id",
+          "thickness_ft",
+          "phase",
+          "base_offset_ft",
+          "joins",
+          "source",
+          "location_line",
+          "top_constraint",
+          "function",
+          "exterior_side",
+          "flip",
+          "room_bounding"
+        ],
         "properties": {
-          "type": { "type": "string", "description": "A definitions/wall_types.json name when type_in_catalog, else a proposed name." },
-          "start": { "$ref": "#/$defs/xy" },
-          "end": { "$ref": "#/$defs/xy" },
-          "height_ft": { "type": "number", "exclusiveMinimum": 0 },
-          "structural": { "type": "boolean" },
-          "ngm_id": { "type": "string", "description": "<mark id>#<path>.<segment>" },
-          "thickness_ft": { "type": "number", "exclusiveMinimum": 0 },
-          "type_in_catalog": { "type": "boolean" },
-          "function": { "enum": ["exterior", "interior"] },
-          "phase": { "$ref": "#/$defs/phase" },
-          "base_offset_ft": { "type": "number", "description": "Over the level's elevation." },
-          "length_ft": { "type": "number" },
+          "type": {
+            "type": "string",
+            "description": "A definitions/wall_types.json name when type_in_catalog, else a proposed name."
+          },
+          "start": {
+            "$ref": "#/$defs/xy"
+          },
+          "end": {
+            "$ref": "#/$defs/xy"
+          },
+          "height_ft": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "structural": {
+            "type": "boolean"
+          },
+          "ngm_id": {
+            "type": "string",
+            "description": "<mark id>#<path>.<segment>"
+          },
+          "thickness_ft": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "type_in_catalog": {
+            "type": "boolean"
+          },
+          "function": {
+            "enum": [
+              "exterior",
+              "interior",
+              "foundation",
+              "retaining",
+              "unknown"
+            ],
+            "description": "From its words, else an enclosure test of the level's walls; unknown = flagged."
+          },
+          "phase": {
+            "$ref": "#/$defs/phase"
+          },
+          "base_offset_ft": {
+            "type": "number",
+            "description": "Over the level's elevation."
+          },
+          "length_ft": {
+            "type": "number"
+          },
           "joins": {
             "type": "object",
-            "required": ["start", "end"],
+            "required": [
+              "start",
+              "end"
+            ],
             "properties": {
-              "start": { "type": ["string", "null"], "description": "A joins[].id, or null when the end is free." },
-              "end": { "type": ["string", "null"] }
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A joins[].id, or null when the end is free."
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           },
-          "label": { "type": "string" },
-          "source": { "$ref": "#/$defs/source" }
+          "label": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "location_line": {
+            "enum": [
+              "wall_centerline",
+              "core_centerline",
+              "finish_face_exterior",
+              "finish_face_interior",
+              "core_face_exterior",
+              "core_face_interior"
+            ]
+          },
+          "top_constraint": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "level",
+                  "offset_ft"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "level"
+                  },
+                  "level": {
+                    "type": "string"
+                  },
+                  "offset_ft": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "height_ft"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "unconnected"
+                  },
+                  "height_ft": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            ]
+          },
+          "exterior_side": {
+            "enum": [
+              "left",
+              "right",
+              null
+            ],
+            "description": "The outside, looking from start to end (Y up)."
+          },
+          "flip": {
+            "type": "boolean",
+            "description": "Wall.Create flip: Revit puts the exterior face on the left of start->end; true when the outside is on the right."
+          },
+          "room_bounding": {
+            "type": "boolean"
+          }
         }
       }
     },
@@ -100,59 +427,297 @@
       "type": "array",
       "description": "Doors and windows, each in its host wall. Openings on no wall are in issues, not here.",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/located" }],
+        "allOf": [
+          {
+            "$ref": "#/$defs/located"
+          },
+          {
+            "$ref": "#/$defs/revit_common"
+          }
+        ],
         "type": "object",
-        "required": ["family", "type", "point", "level", "host_wall_index", "rotation_deg", "ngm_id", "kind", "offset_along_wall_ft", "width_ft", "height_ft", "sill_ft", "assumed", "swing", "placement", "phase", "source"],
+        "required": [
+          "family",
+          "type",
+          "point",
+          "level",
+          "host_wall_index",
+          "rotation_deg",
+          "ngm_id",
+          "kind",
+          "offset_along_wall_ft",
+          "width_ft",
+          "height_ft",
+          "sill_ft",
+          "assumed",
+          "swing",
+          "placement",
+          "phase",
+          "source",
+          "family_category",
+          "mark",
+          "head_height_ft",
+          "type_params",
+          "facing_flipped",
+          "hand_flipped",
+          "label"
+        ],
         "properties": {
-          "family": { "type": "string" },
-          "type": { "type": "string", "description": "Width in inches, as plan2revit/1 (\"36\\\"\")." },
-          "point": { "$ref": "#/$defs/xy" },
-          "host_wall_index": { "type": "integer", "minimum": 0, "description": "Index into walls." },
-          "rotation_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "The host wall's direction (start to end), counter-clockwise from +X." },
-          "ngm_id": { "type": "string" },
-          "kind": { "enum": ["door", "window"] },
-          "offset_along_wall_ft": { "type": "number", "minimum": 0, "description": "From the host wall's start to the opening's centre." },
-          "width_ft": { "type": "number", "exclusiveMinimum": 0 },
-          "height_ft": { "type": "number", "exclusiveMinimum": 0 },
-          "sill_ft": { "type": "number", "minimum": 0 },
-          "assumed": { "type": "boolean", "description": "Its size is a typical one: the takeoff states none." },
-          "swing": { "enum": ["left", "right", null], "description": "Doors: the side of the host wall (looking from start to end) the leaf swings to." },
-          "placement": { "enum": ["marked", "spread"], "description": "spread: a wall deduction with no position, spread along the wall." },
-          "phase": { "$ref": "#/$defs/phase" },
-          "source": { "$ref": "#/$defs/source" }
+          "family": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "Width in inches, as plan2revit/1 (\"36\\\"\")."
+          },
+          "point": {
+            "$ref": "#/$defs/xy"
+          },
+          "host_wall_index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Index into walls."
+          },
+          "rotation_deg": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360,
+            "description": "The host wall's direction (start to end), counter-clockwise from +X."
+          },
+          "ngm_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "door",
+              "window"
+            ]
+          },
+          "offset_along_wall_ft": {
+            "type": "number",
+            "minimum": 0,
+            "description": "From the host wall's start to the opening's centre."
+          },
+          "width_ft": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height_ft": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sill_ft": {
+            "type": "number",
+            "minimum": 0
+          },
+          "assumed": {
+            "type": "boolean",
+            "description": "Its size is a typical one: the takeoff states none."
+          },
+          "swing": {
+            "enum": [
+              "left",
+              "right",
+              null
+            ],
+            "description": "Doors: the side of the host wall (looking from start to end) the leaf swings to."
+          },
+          "placement": {
+            "enum": [
+              "marked",
+              "spread"
+            ],
+            "description": "spread: a wall deduction with no position, spread along the wall."
+          },
+          "phase": {
+            "$ref": "#/$defs/phase"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "family_category": {
+            "enum": [
+              "Doors",
+              "Windows"
+            ]
+          },
+          "mark": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tag on the plans (D1, W3) when the mark's words carry one."
+          },
+          "head_height_ft": {
+            "type": "number"
+          },
+          "type_params": {
+            "type": "object",
+            "required": [
+              "width_ft",
+              "height_ft"
+            ],
+            "properties": {
+              "width_ft": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height_ft": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "facing_flipped": {
+            "type": "boolean",
+            "description": "NGM families face the left of their host's start->end; true = right (a door: its swing side; a window: the outside)."
+          },
+          "hand_flipped": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          }
         }
       }
     },
     "rooms": {
       "type": "array",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/located" }],
+        "allOf": [
+          {
+            "$ref": "#/$defs/located"
+          },
+          {
+            "$ref": "#/$defs/revit_common"
+          }
+        ],
         "type": "object",
-        "required": ["name", "number", "point", "level", "boundary", "area_sf", "source"],
+        "required": [
+          "name",
+          "number",
+          "point",
+          "level",
+          "boundary",
+          "area_sf",
+          "source",
+          "upper_limit",
+          "limit_offset_ft"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "number": { "type": "string" },
-          "point": { "$ref": "#/$defs/xy", "description": "Inside the room, for Revit's room placement." },
-          "boundary": { "$ref": "#/$defs/polygon" },
-          "area_sf": { "type": "number", "minimum": 0 },
-          "source": { "$ref": "#/$defs/source" }
+          "name": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "point": {
+            "$ref": "#/$defs/xy",
+            "description": "Inside the room, for Revit's room placement."
+          },
+          "boundary": {
+            "$ref": "#/$defs/polygon"
+          },
+          "area_sf": {
+            "type": "number",
+            "minimum": 0
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "upper_limit": {
+            "type": "string",
+            "description": "A levels[].name."
+          },
+          "limit_offset_ft": {
+            "type": "number"
+          },
+          "phase": {
+            "$ref": "#/$defs/phase"
+          }
         }
       }
     },
     "floors": {
       "type": "array",
-      "items": { "$ref": "#/$defs/slab" }
+      "items": {
+        "$ref": "#/$defs/revit_slab"
+      }
     },
     "roofs": {
       "type": "array",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/slab" }],
+        "allOf": [
+          {
+            "$ref": "#/$defs/slab"
+          },
+          {
+            "$ref": "#/$defs/revit_common"
+          }
+        ],
         "type": "object",
-        "required": ["pitch_rise_per_12", "slope_deg", "sloped_area_sf"],
+        "required": [
+          "pitch_rise_per_12",
+          "slope_deg",
+          "sloped_area_sf",
+          "offset_ft",
+          "structural",
+          "edges"
+        ],
         "properties": {
-          "pitch_rise_per_12": { "type": "number", "exclusiveMinimum": 0 },
-          "slope_deg": { "type": "number" },
-          "sloped_area_sf": { "type": "number", "minimum": 0 }
+          "pitch_rise_per_12": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "slope_deg": {
+            "type": "number"
+          },
+          "sloped_area_sf": {
+            "type": "number",
+            "minimum": 0
+          },
+          "offset_ft": {
+            "type": "number"
+          },
+          "structural": {
+            "type": "boolean"
+          },
+          "edges": {
+            "type": "array",
+            "description": "FootPrintRoof per boundary edge (from vertex i to i+1).",
+            "items": {
+              "type": "object",
+              "required": [
+                "from",
+                "to",
+                "defines_slope",
+                "slope_deg",
+                "overhang_ft"
+              ],
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "defines_slope": {
+                  "type": "boolean"
+                },
+                "slope_deg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "overhang_ft": {
+                  "type": "number"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -160,19 +725,98 @@
       "type": "array",
       "description": "Counts that are not doors or windows: one per point.",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/located" }],
+        "allOf": [
+          {
+            "$ref": "#/$defs/located"
+          },
+          {
+            "$ref": "#/$defs/revit_common"
+          }
+        ],
         "type": "object",
-        "required": ["category", "family_hint", "point", "elevation_ft", "level", "rotation_deg", "phase", "ngm_id", "source"],
+        "required": [
+          "category",
+          "family_hint",
+          "point",
+          "elevation_ft",
+          "level",
+          "rotation_deg",
+          "phase",
+          "ngm_id",
+          "source",
+          "symbol",
+          "host_kind",
+          "offset_from_level_ft",
+          "host_wall_index"
+        ],
         "properties": {
-          "category": { "enum": ["Lighting Fixtures", "Lighting Devices", "Electrical Fixtures", "Data Devices", "Communication Devices", "Fire Alarm Devices", "Sprinklers", "Air Terminals", "Mechanical Equipment", "Plumbing Fixtures", "Generic Models"] },
-          "family_hint": { "type": "string" },
-          "point": { "$ref": "#/$defs/xy" },
-          "elevation_ft": { "type": "number", "description": "Over the level." },
-          "rotation_deg": { "type": "number" },
-          "label": { "type": "string" },
-          "phase": { "$ref": "#/$defs/phase" },
-          "ngm_id": { "type": "string" },
-          "source": { "$ref": "#/$defs/source" }
+          "category": {
+            "enum": [
+              "Lighting Fixtures",
+              "Lighting Devices",
+              "Electrical Fixtures",
+              "Data Devices",
+              "Communication Devices",
+              "Fire Alarm Devices",
+              "Sprinklers",
+              "Air Terminals",
+              "Mechanical Equipment",
+              "Plumbing Fixtures",
+              "Generic Models"
+            ]
+          },
+          "family_hint": {
+            "type": "string"
+          },
+          "point": {
+            "$ref": "#/$defs/xy"
+          },
+          "elevation_ft": {
+            "type": "number",
+            "description": "Over the level."
+          },
+          "rotation_deg": {
+            "type": "number"
+          },
+          "label": {
+            "type": "string"
+          },
+          "phase": {
+            "$ref": "#/$defs/phase"
+          },
+          "ngm_id": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "symbol": {
+            "enum": [
+              "ceiling-light",
+              "ceiling-device",
+              "wall-device",
+              "floor-fixture",
+              "pin"
+            ]
+          },
+          "host_kind": {
+            "enum": [
+              "ceiling",
+              "wall",
+              "floor",
+              "none"
+            ]
+          },
+          "offset_from_level_ft": {
+            "type": "number"
+          },
+          "host_wall_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
         }
       }
     },
@@ -180,21 +824,132 @@
       "type": "array",
       "description": "Linear items: fascia, gutters, ridges, piping, conduit, cabinets runs, trenches.",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/located" }],
+        "allOf": [
+          {
+            "$ref": "#/$defs/located"
+          },
+          {
+            "$ref": "#/$defs/revit_common"
+          }
+        ],
         "type": "object",
-        "required": ["kind", "edgeKind", "linear", "polyline", "elevation_ft", "level", "length_ft", "phase", "ngm_id", "source"],
+        "required": [
+          "kind",
+          "edgeKind",
+          "linear",
+          "polyline",
+          "elevation_ft",
+          "level",
+          "length_ft",
+          "phase",
+          "ngm_id",
+          "source",
+          "mep"
+        ],
         "properties": {
-          "kind": { "enum": ["line", "edge"] },
-          "edgeKind": { "type": ["string", "null"], "description": "Roof edges: eave, rake, ridge, hip, valley." },
-          "linear": { "type": ["string", "null"], "description": "What the run builds (fascia, pipe, base-cabinet...); null = a plain line." },
-          "polyline": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/xy" } },
-          "heights_ft": { "type": "array", "items": { "type": "number" }, "description": "Roof edges: each point's height over the level." },
-          "elevation_ft": { "type": "number" },
-          "length_ft": { "type": "number", "minimum": 0 },
-          "label": { "type": "string" },
-          "phase": { "$ref": "#/$defs/phase" },
-          "ngm_id": { "type": "string" },
-          "source": { "$ref": "#/$defs/source" }
+          "kind": {
+            "enum": [
+              "line",
+              "edge"
+            ]
+          },
+          "edgeKind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Roof edges: eave, rake, ridge, hip, valley."
+          },
+          "linear": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the run builds (fascia, pipe, base-cabinet...); null = a plain line."
+          },
+          "polyline": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "$ref": "#/$defs/xy"
+            }
+          },
+          "heights_ft": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Roof edges: each point's height over the level."
+          },
+          "elevation_ft": {
+            "type": "number"
+          },
+          "length_ft": {
+            "type": "number",
+            "minimum": 0
+          },
+          "label": {
+            "type": "string"
+          },
+          "phase": {
+            "$ref": "#/$defs/phase"
+          },
+          "ngm_id": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "mep": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "system_type",
+                  "diameter_ft",
+                  "width_ft",
+                  "height_ft"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "pipe",
+                      "duct",
+                      "conduit"
+                    ]
+                  },
+                  "system_type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "diameter_ft": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "width_ft": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "height_ft": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
         }
       }
     },
@@ -203,13 +958,39 @@
       "description": "Where wall ends meet (same level and phase): walls[].joins name these.",
       "items": {
         "type": "object",
-        "required": ["id", "level", "point", "walls", "kind"],
+        "required": [
+          "id",
+          "level",
+          "point",
+          "walls",
+          "kind"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "level": { "type": "string" },
-          "point": { "$ref": "#/$defs/xy" },
-          "walls": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 0 } },
-          "kind": { "enum": ["corner", "inline", "tee", "multi"] }
+          "id": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "point": {
+            "$ref": "#/$defs/xy"
+          },
+          "walls": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "kind": {
+            "enum": [
+              "corner",
+              "inline",
+              "tee",
+              "multi"
+            ]
+          }
         }
       }
     },
@@ -217,12 +998,23 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["page_number", "level"],
+        "required": [
+          "page_number",
+          "level"
+        ],
         "properties": {
-          "page_number": { "type": "integer" },
-          "level": { "type": "string" },
-          "plan_id": { "type": "string" },
-          "sheet_key": { "type": "string" }
+          "page_number": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "string"
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "sheet_key": {
+            "type": "string"
+          }
         }
       }
     },
@@ -231,60 +1023,433 @@
       "description": "What could not be expressed, or was assumed, for the plugin to show.",
       "items": {
         "type": "object",
-        "required": ["code", "message"],
+        "required": [
+          "code",
+          "message"
+        ],
         "properties": {
-          "code": { "enum": ["opening_not_on_wall", "assumed_size", "position_assumed", "opening_overlaps", "no_sheet_frame", "unassigned_level", "unscaled_sheet"] },
-          "message": { "type": "string" },
-          "ngm_id": { "type": "string" },
-          "level": { "type": "string" },
-          "point": { "$ref": "#/$defs/xy" },
-          "source": { "$ref": "#/$defs/source" }
+          "code": {
+            "enum": [
+              "assumed_default",
+              "openings_truncated",
+              "opening_not_on_wall",
+              "assumed_size",
+              "position_assumed",
+              "opening_overlaps",
+              "no_sheet_frame",
+              "unassigned_level",
+              "unscaled_sheet"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "ngm_id": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "point": {
+            "$ref": "#/$defs/xy"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "wall_index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "openings_truncated: the first wall of the mark."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "openings_truncated: how many openings were left out."
+          },
+          "element": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "ngm_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ceilings": {
+      "type": "array",
+      "description": "Areas whose words say ceiling: Ceiling.Create on the level, offset_ft up.",
+      "items": {
+        "$ref": "#/$defs/revit_slab"
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "address",
+        "units",
+        "base_point",
+        "true_north_deg",
+        "assumed_fields"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "units": {
+          "const": "ft"
+        },
+        "base_point": {
+          "type": "object",
+          "required": [
+            "x_ft",
+            "y_ft",
+            "elevation_ft"
+          ],
+          "properties": {
+            "x_ft": {
+              "type": "number"
+            },
+            "y_ft": {
+              "type": "number"
+            },
+            "elevation_ft": {
+              "type": "number"
+            }
+          }
+        },
+        "true_north_deg": {
+          "type": "number"
+        },
+        "assumed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "order"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/phase_name"
+          },
+          "order": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "description": "The estimate concepts the elements are built from (elements[].concept_ids).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "category",
+          "subcategory",
+          "unit",
+          "description",
+          "cost_code",
+          "csi_code",
+          "from_catalog",
+          "line_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The catalog concept id, or line:<line id> for a custom line."
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subcategory": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cost_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "csi_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from_catalog": {
+            "type": "boolean"
+          },
+          "line_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     }
   },
   "$defs": {
-    "xy": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[x, y] in feet" },
-    "polygon": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/xy" }, "description": "Closed polygon, last point not repeated" },
-    "phase": { "enum": ["new", "demo", "existing"] },
+    "xy": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[x, y] in feet"
+    },
+    "polygon": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/xy"
+      },
+      "description": "Closed polygon, last point not repeated"
+    },
+    "phase": {
+      "enum": [
+        "new",
+        "demo",
+        "existing"
+      ]
+    },
     "source": {
       "type": "object",
-      "required": ["mark_id", "line_ids"],
+      "required": [
+        "mark_id",
+        "line_ids"
+      ],
       "properties": {
-        "mark_id": { "type": "string", "description": "The takeoff mark (measurement) id." },
-        "line_ids": { "type": "array", "items": { "type": "string" }, "description": "The estimate lines it feeds." },
-        "path_index": { "type": "integer", "minimum": 0 },
-        "segment_index": { "type": "integer", "minimum": 0 },
-        "point_index": { "type": "integer", "minimum": 0 }
+        "mark_id": {
+          "type": "string",
+          "description": "The takeoff mark (measurement) id."
+        },
+        "line_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The estimate lines it feeds."
+        },
+        "path_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "segment_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "point_index": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "located": {
       "type": "object",
-      "required": ["level"],
+      "required": [
+        "level"
+      ],
       "properties": {
-        "level": { "type": "string", "description": "A levels[].name." },
-        "sheet": { "type": "integer", "description": "Page number, as plan2revit/1 whole-set manifests." },
-        "sheet_key": { "type": "string" },
-        "plan_id": { "type": "string" }
+        "level": {
+          "type": "string",
+          "description": "A levels[].name."
+        },
+        "sheet": {
+          "type": "integer",
+          "description": "Page number, as plan2revit/1 whole-set manifests."
+        },
+        "sheet_key": {
+          "type": "string"
+        },
+        "plan_id": {
+          "type": "string"
+        }
       }
     },
     "slab": {
-      "allOf": [{ "$ref": "#/$defs/located" }],
+      "allOf": [
+        {
+          "$ref": "#/$defs/located"
+        }
+      ],
       "type": "object",
-      "required": ["type", "level", "boundary", "holes", "thickness_ft", "area_sf", "phase", "base_offset_ft", "ngm_id", "source"],
+      "required": [
+        "type",
+        "level",
+        "boundary",
+        "holes",
+        "thickness_ft",
+        "area_sf",
+        "phase",
+        "base_offset_ft",
+        "ngm_id",
+        "source"
+      ],
       "properties": {
-        "type": { "type": "string", "description": "A definitions/floor_types.json name when type_in_catalog." },
-        "boundary": { "$ref": "#/$defs/polygon" },
-        "holes": { "type": "array", "items": { "$ref": "#/$defs/polygon" } },
-        "thickness_ft": { "type": "number", "exclusiveMinimum": 0 },
-        "thickness_assumed": { "type": "boolean" },
-        "type_in_catalog": { "type": "boolean" },
-        "area_sf": { "type": "number", "minimum": 0, "description": "Plan area, holes taken out." },
-        "phase": { "$ref": "#/$defs/phase" },
-        "base_offset_ft": { "type": "number", "description": "Over the level (a roof: its eave height)." },
-        "label": { "type": "string" },
-        "ngm_id": { "type": "string" },
-        "source": { "$ref": "#/$defs/source" }
+        "type": {
+          "type": "string",
+          "description": "A definitions/floor_types.json name when type_in_catalog."
+        },
+        "boundary": {
+          "$ref": "#/$defs/polygon"
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/polygon"
+          }
+        },
+        "thickness_ft": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "thickness_assumed": {
+          "type": "boolean"
+        },
+        "type_in_catalog": {
+          "type": "boolean"
+        },
+        "area_sf": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Plan area, holes taken out."
+        },
+        "phase": {
+          "$ref": "#/$defs/phase"
+        },
+        "base_offset_ft": {
+          "type": "number",
+          "description": "Over the level (a roof: its eave height)."
+        },
+        "label": {
+          "type": "string"
+        },
+        "ngm_id": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "phase_name": {
+      "enum": [
+        "Existing",
+        "New Construction"
+      ]
+    },
+    "revit_common": {
+      "type": "object",
+      "required": [
+        "revit_category",
+        "phase_created",
+        "phase_demolished",
+        "concept_ids",
+        "assumed_fields"
+      ],
+      "properties": {
+        "revit_category": {
+          "type": "string",
+          "description": "The Revit category the element is created in (family-map rules match on it)."
+        },
+        "phase_created": {
+          "$ref": "#/$defs/phase_name"
+        },
+        "phase_demolished": {
+          "enum": [
+            "New Construction",
+            null
+          ]
+        },
+        "concept_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "concepts[].id of the estimate lines it feeds."
+        },
+        "assumed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fields set to a stated default (see issues[] assumed_default)."
+        }
+      }
+    },
+    "revit_slab": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/slab"
+        },
+        {
+          "$ref": "#/$defs/revit_common"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "offset_ft",
+        "structural"
+      ],
+      "properties": {
+        "offset_ft": {
+          "type": "number",
+          "description": "Height offset from the level (a ceiling: its height)."
+        },
+        "structural": {
+          "type": "boolean"
+        }
       }
     }
   }

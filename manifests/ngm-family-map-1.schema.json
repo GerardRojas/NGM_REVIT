@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ngmanagements.com/schemas/ngm-family-map-1.schema.json",
+  "title": "NGM Family Map v1",
+  "description": "How the NGM Revit plugin turns each element of an ngm-model/2 exchange into a Revit family and type, and which exchange field sets which Revit parameter. The plugin resolves; the HUB only writes the exchange. RESOLUTION ORDER: tier \"concept\" (the element's concepts: concept_ids or concept codes / CSI codes), then tier \"parametric\" (collection + revit_category + kind/function + numeric ranges on its fields), then tier \"category\" (a generic family per Revit category). Within a tier, the first matching rule in file order wins. No rule matches: the plugin reports the element as unresolved and does not create it.",
+  "type": "object",
+  "required": [
+    "version",
+    "id",
+    "name",
+    "rules"
+  ],
+  "properties": {
+    "version": {
+      "const": "ngm-family-map/1"
+    },
+    "id": {
+      "type": "string",
+      "description": "Referenced by an exchange's meta.family_map_hint.id."
+    },
+    "name": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "organization_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "null = the plugin's default map."
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "description": "Inclusive; either end may be left out."
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "tier",
+        "match",
+        "target"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "concept",
+            "parametric",
+            "category"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "match": {
+          "type": "object",
+          "required": [
+            "collection"
+          ],
+          "properties": {
+            "collection": {
+              "enum": [
+                "walls",
+                "fixtures",
+                "floors",
+                "ceilings",
+                "roofs",
+                "rooms",
+                "components",
+                "lines"
+              ]
+            },
+            "revit_category": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "description": "fixtures: door|window; lines: the linear symbol (pipe, base-cabinet...) or \"plain\"; components: the symbol."
+            },
+            "function": {
+              "type": "string",
+              "description": "walls: exterior|interior|foundation|retaining|unknown."
+            },
+            "concept_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Any of the element's concept_ids."
+            },
+            "concept_codes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Any of its concepts' code or csi_code."
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/range"
+              },
+              "description": "Dotted paths of numeric exchange fields (thickness_ft, type_params.width_ft, mep.diameter_ft) and their ranges."
+            }
+          }
+        },
+        "target": {
+          "type": "object",
+          "required": [
+            "create",
+            "revit_category"
+          ],
+          "properties": {
+            "create": {
+              "enum": [
+                "wall",
+                "floor",
+                "ceiling",
+                "footprint_roof",
+                "room",
+                "hosted_instance",
+                "point_instance",
+                "line_based_instance",
+                "pipe",
+                "duct",
+                "conduit",
+                "model_line"
+              ]
+            },
+            "revit_category": {
+              "type": "string"
+            },
+            "family": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Loadable family name (.rfa in the vault) or the system family (Basic Wall, Floor...). null for rooms and model lines."
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Type name; null = the type_strategy decides."
+            },
+            "type_strategy": {
+              "enum": [
+                "use",
+                "match_or_duplicate"
+              ],
+              "description": "match_or_duplicate: find a type whose bound parameters match, else duplicate the named type and set them."
+            }
+          }
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Revit parameter name -> dotted exchange field path (Width -> type_params.width_ft). Units: the exchange's feet."
+        }
+      }
+    }
+  }
+}

@@ -8,7 +8,16 @@
       "plan2revit/1"
     ],
     "producer": "ngm-hub/3d-view",
-    "source": "takeoff_marks",
+    "source": {
+      "engine": "takeoff_marks",
+      "sheets": [
+        1,
+        2
+      ],
+      "plan_ids": [
+        "plan-a"
+      ]
+    },
     "units": "ft",
     "coordinate_system": {
       "origin": "sheet_bottom_left",
@@ -23,7 +32,7 @@
     "exported_at": "2026-11-27T12:00:00.000Z",
     "exported_by": "user-0001",
     "scope": {
-      "pieces": 25,
+      "pieces": 28,
       "isolated": false,
       "levels": [
         "Level 1",
@@ -35,10 +44,9 @@
         "existing"
       ]
     },
-    "source_sheets": [
-      1,
-      2
-    ]
+    "revision": "18089f8623c02b2a",
+    "previous_revision": null,
+    "family_map_hint": null
   },
   "levels": [
     {
@@ -94,7 +102,26 @@
         ],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Ext - Wall (6.5\")",
@@ -131,7 +158,26 @@
         ],
         "path_index": 0,
         "segment_index": 1
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Ext - Wall (6.5\")",
@@ -168,7 +214,26 @@
         ],
         "path_index": 0,
         "segment_index": 2
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Ext - Wall (6.5\")",
@@ -205,7 +270,26 @@
         ],
         "path_index": 0,
         "segment_index": 3
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Int - Wall (4.5\")",
@@ -242,7 +326,26 @@
         ],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": null,
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Int - Wall (4.5\")",
@@ -279,7 +382,26 @@
         ],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": null,
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Int - CMU 4\" + Plaster",
@@ -314,7 +436,23 @@
         "line_ids": [],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "Existing",
+      "phase_demolished": "New Construction",
+      "concept_ids": [],
+      "assumed_fields": [
+        "location_line",
+        "structural"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": null,
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Int - CMU 6\" + Plaster",
@@ -331,11 +469,11 @@
         40
       ],
       "height_ft": 9,
-      "structural": false,
+      "structural": true,
       "ngm_id": "p1c0-exist#0.0",
       "thickness_ft": 0.6667,
       "type_in_catalog": true,
-      "function": "interior",
+      "function": "unknown",
       "phase": "existing",
       "base_offset_ft": 0,
       "length_ft": 30,
@@ -349,7 +487,23 @@
         "line_ids": [],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "Existing",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "location_line",
+        "function"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": null,
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Ext - Wall (6.5\")",
@@ -386,7 +540,26 @@
         ],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Ext - Wall (6.5\")",
@@ -423,7 +596,26 @@
         ],
         "path_index": 0,
         "segment_index": 1
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Ext - Wall (6.5\")",
@@ -460,7 +652,26 @@
         ],
         "path_index": 0,
         "segment_index": 2
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Ext - Wall (6.5\")",
@@ -497,7 +708,26 @@
         ],
         "path_index": 0,
         "segment_index": 3
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": "left",
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Int - Wall (4.5\")",
@@ -534,7 +764,26 @@
         ],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": null,
+      "flip": false,
+      "room_bounding": true
     },
     {
       "type": "Int - Wall (4.5\")",
@@ -571,7 +820,26 @@
         ],
         "path_index": 0,
         "segment_index": 0
-      }
+      },
+      "revit_category": "Walls",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "location_line",
+        "structural",
+        "type"
+      ],
+      "location_line": "wall_centerline",
+      "top_constraint": {
+        "kind": "unconnected",
+        "height_ft": 9
+      },
+      "exterior_side": null,
+      "flip": false,
+      "room_bounding": true
     }
   ],
   "fixtures": [
@@ -598,13 +866,32 @@
       "swing": null,
       "placement": "spread",
       "phase": "new",
+      "label": "Exterior wall 2x6 ground floor",
       "source": {
         "mark_id": "p1c0-ext",
         "line_ids": [
           "line-framing"
         ],
         "point_index": 0
-      }
+      },
+      "revit_category": "Windows",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "point"
+      ],
+      "family_category": "Windows",
+      "mark": null,
+      "head_height_ft": 6.6667,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 4
+      },
+      "facing_flipped": false,
+      "hand_flipped": false
     },
     {
       "family": "NGM Door - Single",
@@ -629,11 +916,28 @@
       "swing": "right",
       "placement": "marked",
       "phase": "new",
+      "label": "Door D1 3068",
       "source": {
         "mark_id": "p1c0-door",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Doors",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "hand_flipped"
+      ],
+      "family_category": "Doors",
+      "mark": "D1",
+      "head_height_ft": 6.6667,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 6.6667
+      },
+      "facing_flipped": true,
+      "hand_flipped": false
     },
     {
       "family": "NGM Door - Single",
@@ -658,11 +962,28 @@
       "swing": "right",
       "placement": "marked",
       "phase": "new",
+      "label": "Door D1 3068",
       "source": {
         "mark_id": "p1c0-door",
         "line_ids": [],
         "point_index": 1
-      }
+      },
+      "revit_category": "Doors",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "hand_flipped"
+      ],
+      "family_category": "Doors",
+      "mark": "D1",
+      "head_height_ft": 6.6667,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 6.6667
+      },
+      "facing_flipped": true,
+      "hand_flipped": false
     },
     {
       "family": "NGM Window - Fixed",
@@ -687,11 +1008,28 @@
       "swing": null,
       "placement": "marked",
       "phase": "new",
+      "label": "Window",
       "source": {
         "mark_id": "p1c0-win",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Windows",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "type_params"
+      ],
+      "family_category": "Windows",
+      "mark": null,
+      "head_height_ft": 7,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 4
+      },
+      "facing_flipped": false,
+      "hand_flipped": false
     },
     {
       "family": "NGM Window - Fixed",
@@ -716,11 +1054,28 @@
       "swing": null,
       "placement": "marked",
       "phase": "new",
+      "label": "Window",
       "source": {
         "mark_id": "p1c0-win",
         "line_ids": [],
         "point_index": 1
-      }
+      },
+      "revit_category": "Windows",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "type_params"
+      ],
+      "family_category": "Windows",
+      "mark": null,
+      "head_height_ft": 7,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 4
+      },
+      "facing_flipped": false,
+      "hand_flipped": false
     },
     {
       "family": "NGM Window - Fixed",
@@ -745,13 +1100,32 @@
       "swing": null,
       "placement": "spread",
       "phase": "new",
+      "label": "Exterior wall 2x6 upper floor",
       "source": {
         "mark_id": "p2c0-ext",
         "line_ids": [
           "line-framing"
         ],
         "point_index": 0
-      }
+      },
+      "revit_category": "Windows",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0001-framing-2x6"
+      ],
+      "assumed_fields": [
+        "point"
+      ],
+      "family_category": "Windows",
+      "mark": null,
+      "head_height_ft": 6.6667,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 4
+      },
+      "facing_flipped": false,
+      "hand_flipped": false
     },
     {
       "family": "NGM Door - Single",
@@ -776,11 +1150,28 @@
       "swing": "right",
       "placement": "marked",
       "phase": "new",
+      "label": "Door D1 3068",
       "source": {
         "mark_id": "p2c0-door",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Doors",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "hand_flipped"
+      ],
+      "family_category": "Doors",
+      "mark": "D1",
+      "head_height_ft": 6.6667,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 6.6667
+      },
+      "facing_flipped": true,
+      "hand_flipped": false
     },
     {
       "family": "NGM Door - Single",
@@ -805,11 +1196,28 @@
       "swing": "right",
       "placement": "marked",
       "phase": "new",
+      "label": "Door D1 3068",
       "source": {
         "mark_id": "p2c0-door",
         "line_ids": [],
         "point_index": 1
-      }
+      },
+      "revit_category": "Doors",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "hand_flipped"
+      ],
+      "family_category": "Doors",
+      "mark": "D1",
+      "head_height_ft": 6.6667,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 6.6667
+      },
+      "facing_flipped": true,
+      "hand_flipped": false
     },
     {
       "family": "NGM Window - Fixed",
@@ -834,11 +1242,28 @@
       "swing": null,
       "placement": "marked",
       "phase": "new",
+      "label": "Window",
       "source": {
         "mark_id": "p2c0-win",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Windows",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "type_params"
+      ],
+      "family_category": "Windows",
+      "mark": null,
+      "head_height_ft": 7,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 4
+      },
+      "facing_flipped": false,
+      "hand_flipped": false
     },
     {
       "family": "NGM Window - Fixed",
@@ -863,11 +1288,28 @@
       "swing": null,
       "placement": "marked",
       "phase": "new",
+      "label": "Window",
       "source": {
         "mark_id": "p2c0-win",
         "line_ids": [],
         "point_index": 1
-      }
+      },
+      "revit_category": "Windows",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "type_params"
+      ],
+      "family_category": "Windows",
+      "mark": null,
+      "head_height_ft": 7,
+      "type_params": {
+        "width_ft": 3,
+        "height_ft": 4
+      },
+      "facing_flipped": false,
+      "hand_flipped": false
     }
   ],
   "rooms": [
@@ -907,7 +1349,19 @@
           "line-floor"
         ],
         "path_index": 0
-      }
+      },
+      "revit_category": "Rooms",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0003-lvp"
+      ],
+      "assumed_fields": [
+        "limit_offset_ft"
+      ],
+      "upper_limit": "Level 1",
+      "limit_offset_ft": 9,
+      "phase": "new"
     },
     {
       "name": "Bedroom LVP flooring",
@@ -945,7 +1399,19 @@
           "line-floor"
         ],
         "path_index": 0
-      }
+      },
+      "revit_category": "Rooms",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0003-lvp"
+      ],
+      "assumed_fields": [
+        "limit_offset_ft"
+      ],
+      "upper_limit": "Level 2",
+      "limit_offset_ft": 9,
+      "phase": "new"
     }
   ],
   "floors": [
@@ -988,7 +1454,19 @@
           "line-floor"
         ],
         "path_index": 0
-      }
+      },
+      "revit_category": "Floors",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0003-lvp"
+      ],
+      "assumed_fields": [
+        "thickness_ft",
+        "type"
+      ],
+      "offset_ft": 0,
+      "structural": false
     },
     {
       "level": "Level 1",
@@ -1027,7 +1505,16 @@
         "mark_id": "p1c0-slab",
         "line_ids": [],
         "path_index": 0
-      }
+      },
+      "revit_category": "Floors",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "thickness_ft"
+      ],
+      "offset_ft": 0,
+      "structural": true
     },
     {
       "level": "Level 2",
@@ -1068,7 +1555,71 @@
           "line-floor"
         ],
         "path_index": 0
-      }
+      },
+      "revit_category": "Floors",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0003-lvp"
+      ],
+      "assumed_fields": [
+        "thickness_ft",
+        "type"
+      ],
+      "offset_ft": 0,
+      "structural": false
+    }
+  ],
+  "ceilings": [
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Drywall ceiling",
+      "phase": "new",
+      "type": "Compound Ceiling : Generic",
+      "boundary": [
+        [
+          32,
+          52
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          52,
+          40
+        ],
+        [
+          32,
+          40
+        ]
+      ],
+      "holes": [],
+      "thickness_ft": 0.0521,
+      "thickness_assumed": true,
+      "type_in_catalog": false,
+      "area_sf": 240,
+      "base_offset_ft": 0,
+      "ngm_id": "p1c0-ceil#0",
+      "source": {
+        "mark_id": "p1c0-ceil",
+        "line_ids": [],
+        "path_index": 0
+      },
+      "revit_category": "Ceilings",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_ft",
+        "type",
+        "thickness_ft"
+      ],
+      "offset_ft": 9,
+      "structural": false
     }
   ],
   "roofs": [
@@ -1114,7 +1665,50 @@
       },
       "pitch_rise_per_12": 6,
       "slope_deg": 26.57,
-      "sloped_area_sf": 1502.64
+      "sloped_area_sf": 1502.64,
+      "revit_category": "Roofs",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "line:line-roof"
+      ],
+      "assumed_fields": [
+        "edges",
+        "thickness_ft",
+        "type"
+      ],
+      "offset_ft": 9,
+      "structural": false,
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "defines_slope": true,
+          "slope_deg": 26.57,
+          "overhang_ft": 0
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "defines_slope": true,
+          "slope_deg": 26.57,
+          "overhang_ft": 0
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "defines_slope": true,
+          "slope_deg": 26.57,
+          "overhang_ft": 0
+        },
+        {
+          "from": 3,
+          "to": 0,
+          "defines_slope": true,
+          "slope_deg": 26.57,
+          "overhang_ft": 0
+        }
+      ]
     }
   ],
   "components": [
@@ -1127,6 +1721,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         20,
         62
@@ -1140,7 +1735,20 @@
           "line-lights"
         ],
         "point_index": 0
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 1",
@@ -1151,6 +1759,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         42,
         62
@@ -1164,7 +1773,20 @@
           "line-lights"
         ],
         "point_index": 1
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 1",
@@ -1175,6 +1797,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         20,
         48
@@ -1188,7 +1811,20 @@
           "line-lights"
         ],
         "point_index": 2
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 1",
@@ -1199,6 +1835,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         42,
         46
@@ -1212,7 +1849,20 @@
           "line-lights"
         ],
         "point_index": 3
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 1",
@@ -1223,18 +1873,29 @@
       "phase": "new",
       "category": "Electrical Fixtures",
       "family_hint": "Duplex receptacle",
+      "symbol": "wall-device",
       "point": [
         13,
         65
       ],
       "elevation_ft": 1.5,
-      "rotation_deg": 0,
+      "rotation_deg": 90,
       "ngm_id": "p1c0-outlets#0",
       "source": {
         "mark_id": "p1c0-outlets",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Electrical Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_from_level_ft"
+      ],
+      "host_kind": "wall",
+      "offset_from_level_ft": 1.5,
+      "host_wall_index": 3
     },
     {
       "level": "Level 1",
@@ -1245,18 +1906,29 @@
       "phase": "new",
       "category": "Electrical Fixtures",
       "family_hint": "Duplex receptacle",
+      "symbol": "wall-device",
       "point": [
         51,
         45
       ],
       "elevation_ft": 1.5,
-      "rotation_deg": 0,
+      "rotation_deg": 270,
       "ngm_id": "p1c0-outlets#1",
       "source": {
         "mark_id": "p1c0-outlets",
         "line_ids": [],
         "point_index": 1
-      }
+      },
+      "revit_category": "Electrical Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_from_level_ft"
+      ],
+      "host_kind": "wall",
+      "offset_from_level_ft": 1.5,
+      "host_wall_index": 1
     },
     {
       "level": "Level 1",
@@ -1267,6 +1939,7 @@
       "phase": "new",
       "category": "Plumbing Fixtures",
       "family_hint": "Toilet",
+      "symbol": "floor-fixture",
       "point": [
         47,
         48
@@ -1278,7 +1951,51 @@
         "mark_id": "p1c0-wc",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Plumbing Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "floor",
+      "offset_from_level_ft": 0,
+      "host_wall_index": null
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "Switch D1 hall",
+      "phase": "new",
+      "category": "Lighting Devices",
+      "family_hint": "Switch",
+      "symbol": "wall-device",
+      "point": [
+        32.2,
+        66
+      ],
+      "elevation_ft": 4,
+      "rotation_deg": 270,
+      "ngm_id": "p1c0-sw#0",
+      "source": {
+        "mark_id": "p1c0-sw",
+        "line_ids": [],
+        "point_index": 0
+      },
+      "revit_category": "Lighting Devices",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_from_level_ft"
+      ],
+      "host_kind": "wall",
+      "offset_from_level_ft": 4,
+      "host_wall_index": 4
     },
     {
       "level": "Level 2",
@@ -1289,6 +2006,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         20,
         62
@@ -1302,7 +2020,20 @@
           "line-lights"
         ],
         "point_index": 0
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 2",
@@ -1313,6 +2044,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         42,
         62
@@ -1326,7 +2058,20 @@
           "line-lights"
         ],
         "point_index": 1
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 2",
@@ -1337,6 +2082,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         20,
         48
@@ -1350,7 +2096,20 @@
           "line-lights"
         ],
         "point_index": 2
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 2",
@@ -1361,6 +2120,7 @@
       "phase": "new",
       "category": "Lighting Fixtures",
       "family_hint": "Recessed light",
+      "symbol": "ceiling-light",
       "point": [
         42,
         46
@@ -1374,7 +2134,20 @@
           "line-lights"
         ],
         "point_index": 3
-      }
+      },
+      "revit_category": "Lighting Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [
+        "c-0002-recessed-led"
+      ],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "ceiling",
+      "offset_from_level_ft": 9,
+      "host_wall_index": null
     },
     {
       "level": "Level 2",
@@ -1385,18 +2158,29 @@
       "phase": "new",
       "category": "Electrical Fixtures",
       "family_hint": "Duplex receptacle",
+      "symbol": "wall-device",
       "point": [
         13,
         65
       ],
       "elevation_ft": 1.5,
-      "rotation_deg": 0,
+      "rotation_deg": 90,
       "ngm_id": "p2c0-outlets#0",
       "source": {
         "mark_id": "p2c0-outlets",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Electrical Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_from_level_ft"
+      ],
+      "host_kind": "wall",
+      "offset_from_level_ft": 1.5,
+      "host_wall_index": 11
     },
     {
       "level": "Level 2",
@@ -1407,18 +2191,29 @@
       "phase": "new",
       "category": "Electrical Fixtures",
       "family_hint": "Duplex receptacle",
+      "symbol": "wall-device",
       "point": [
         51,
         45
       ],
       "elevation_ft": 1.5,
-      "rotation_deg": 0,
+      "rotation_deg": 270,
       "ngm_id": "p2c0-outlets#1",
       "source": {
         "mark_id": "p2c0-outlets",
         "line_ids": [],
         "point_index": 1
-      }
+      },
+      "revit_category": "Electrical Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_from_level_ft"
+      ],
+      "host_kind": "wall",
+      "offset_from_level_ft": 1.5,
+      "host_wall_index": 9
     },
     {
       "level": "Level 2",
@@ -1429,6 +2224,7 @@
       "phase": "new",
       "category": "Plumbing Fixtures",
       "family_hint": "Toilet",
+      "symbol": "floor-fixture",
       "point": [
         47,
         48
@@ -1440,7 +2236,18 @@
         "mark_id": "p2c0-wc",
         "line_ids": [],
         "point_index": 0
-      }
+      },
+      "revit_category": "Plumbing Fixtures",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [
+        "offset_from_level_ft",
+        "rotation_deg"
+      ],
+      "host_kind": "floor",
+      "offset_from_level_ft": 0,
+      "host_wall_index": null
     }
   ],
   "lines": [
@@ -1471,6 +2278,53 @@
         "mark_id": "p1c0-cab",
         "line_ids": [],
         "path_index": 0
+      },
+      "revit_category": "Casework",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [],
+      "mep": null
+    },
+    {
+      "level": "Level 1",
+      "sheet": 1,
+      "sheet_key": "plan-a:1",
+      "plan_id": "plan-a",
+      "label": "3/4\" PEX hot water supply",
+      "phase": "new",
+      "kind": "line",
+      "edgeKind": null,
+      "linear": "pipe",
+      "polyline": [
+        [
+          42,
+          41
+        ],
+        [
+          50,
+          41
+        ]
+      ],
+      "elevation_ft": 0,
+      "length_ft": 8,
+      "ngm_id": "p1c0-pipe#0",
+      "source": {
+        "mark_id": "p1c0-pipe",
+        "line_ids": [],
+        "path_index": 0
+      },
+      "revit_category": "Pipes",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [],
+      "mep": {
+        "kind": "pipe",
+        "system_type": "Domestic Hot Water",
+        "diameter_ft": 0.0625,
+        "width_ft": null,
+        "height_ft": null
       }
     },
     {
@@ -1500,7 +2354,13 @@
         "mark_id": "p2c0-cab",
         "line_ids": [],
         "path_index": 0
-      }
+      },
+      "revit_category": "Casework",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [],
+      "mep": null
     },
     {
       "level": "Level 2",
@@ -1533,7 +2393,13 @@
         "mark_id": "p2c0-eave",
         "line_ids": [],
         "path_index": 0
-      }
+      },
+      "revit_category": "Generic Models",
+      "phase_created": "New Construction",
+      "phase_demolished": null,
+      "concept_ids": [],
+      "assumed_fields": [],
+      "mep": null
     }
   ],
   "joins": [
@@ -1858,6 +2724,357 @@
         "line_ids": [],
         "point_index": 2
       }
+    },
+    {
+      "code": "assumed_default",
+      "element": "walls",
+      "field": "location_line",
+      "count": 14,
+      "ngm_ids": [
+        "p1c0-ext#0.0",
+        "p1c0-ext#0.1",
+        "p1c0-ext#0.2",
+        "p1c0-ext#0.3",
+        "p1c0-int1#0.0",
+        "p1c0-int2#0.0",
+        "p1c0-demo#0.0",
+        "p1c0-exist#0.0",
+        "p2c0-ext#0.0",
+        "p2c0-ext#0.1",
+        "p2c0-ext#0.2",
+        "p2c0-ext#0.3",
+        "p2c0-int1#0.0",
+        "p2c0-int2#0.0"
+      ],
+      "message": "14 walls use a default for location_line: a takeoff traces the wall's middle line (Wall Centerline)."
+    },
+    {
+      "code": "assumed_default",
+      "element": "walls",
+      "field": "structural",
+      "count": 13,
+      "ngm_ids": [
+        "p1c0-ext#0.0",
+        "p1c0-ext#0.1",
+        "p1c0-ext#0.2",
+        "p1c0-ext#0.3",
+        "p1c0-int1#0.0",
+        "p1c0-int2#0.0",
+        "p1c0-demo#0.0",
+        "p2c0-ext#0.0",
+        "p2c0-ext#0.1",
+        "p2c0-ext#0.2",
+        "p2c0-ext#0.3",
+        "p2c0-int1#0.0",
+        "p2c0-int2#0.0"
+      ],
+      "message": "13 walls use a default for structural: nothing in its words says bearing, shear, concrete or masonry (non-structural)."
+    },
+    {
+      "code": "assumed_default",
+      "element": "walls",
+      "field": "type",
+      "count": 12,
+      "ngm_ids": [
+        "p1c0-ext#0.0",
+        "p1c0-ext#0.1",
+        "p1c0-ext#0.2",
+        "p1c0-ext#0.3",
+        "p1c0-int1#0.0",
+        "p1c0-int2#0.0",
+        "p2c0-ext#0.0",
+        "p2c0-ext#0.1",
+        "p2c0-ext#0.2",
+        "p2c0-ext#0.3",
+        "p2c0-int1#0.0",
+        "p2c0-int2#0.0"
+      ],
+      "message": "12 walls use a default for type: no catalog type matches its thickness; a name is proposed."
+    },
+    {
+      "code": "assumed_default",
+      "element": "walls",
+      "field": "function",
+      "count": 1,
+      "ngm_ids": [
+        "p1c0-exist#0.0"
+      ],
+      "message": "1 walls use a default for function: it encloses nothing and its words do not say interior or exterior."
+    },
+    {
+      "code": "assumed_default",
+      "element": "fixtures",
+      "field": "point",
+      "count": 2,
+      "ngm_ids": [
+        "p1c0-ext#d0",
+        "p2c0-ext#d0"
+      ],
+      "message": "2 fixtures use a default for point: a deduction with no position was spread along its wall."
+    },
+    {
+      "code": "assumed_default",
+      "element": "fixtures",
+      "field": "hand_flipped",
+      "count": 4,
+      "ngm_ids": [
+        "p1c0-door#p0",
+        "p1c0-door#p1",
+        "p2c0-door#p0",
+        "p2c0-door#p1"
+      ],
+      "message": "4 fixtures use a default for hand_flipped: a plan mark does not say the hinge side."
+    },
+    {
+      "code": "assumed_default",
+      "element": "fixtures",
+      "field": "type_params",
+      "count": 4,
+      "ngm_ids": [
+        "p1c0-win#p0",
+        "p1c0-win#p1",
+        "p2c0-win#p0",
+        "p2c0-win#p1"
+      ],
+      "message": "4 fixtures use a default for type_params: its words state no size; a typical size was used."
+    },
+    {
+      "code": "assumed_default",
+      "element": "floors",
+      "field": "thickness_ft",
+      "count": 3,
+      "ngm_ids": [
+        "p1c0-floor#0",
+        "p1c0-slab#0",
+        "p2c0-floor#0"
+      ],
+      "message": "3 floors use a default for thickness_ft: the takeoff measures area, not thickness."
+    },
+    {
+      "code": "assumed_default",
+      "element": "floors",
+      "field": "type",
+      "count": 2,
+      "ngm_ids": [
+        "p1c0-floor#0",
+        "p2c0-floor#0"
+      ],
+      "message": "2 floors use a default for type: no catalog type matches its thickness; a name is proposed."
+    },
+    {
+      "code": "assumed_default",
+      "element": "ceilings",
+      "field": "offset_ft",
+      "count": 1,
+      "ngm_ids": [
+        "p1c0-ceil#0"
+      ],
+      "message": "1 ceilings use a default for offset_ft: no ceiling height in the estimate; under the level above, else 9 ft."
+    },
+    {
+      "code": "assumed_default",
+      "element": "ceilings",
+      "field": "type",
+      "count": 1,
+      "ngm_ids": [
+        "p1c0-ceil#0"
+      ],
+      "message": "1 ceilings use a default for type: no catalog type matches its thickness; a name is proposed."
+    },
+    {
+      "code": "assumed_default",
+      "element": "ceilings",
+      "field": "thickness_ft",
+      "count": 1,
+      "ngm_ids": [
+        "p1c0-ceil#0"
+      ],
+      "message": "1 ceilings use a default for thickness_ft: the takeoff measures area, not thickness."
+    },
+    {
+      "code": "assumed_default",
+      "element": "roofs",
+      "field": "edges",
+      "count": 1,
+      "ngm_ids": [
+        "p2c0-roof#0"
+      ],
+      "message": "1 roofs use a default for edges: a hip roof: every edge slopes at the pitch, no overhang past the drawn outline."
+    },
+    {
+      "code": "assumed_default",
+      "element": "roofs",
+      "field": "thickness_ft",
+      "count": 1,
+      "ngm_ids": [
+        "p2c0-roof#0"
+      ],
+      "message": "1 roofs use a default for thickness_ft: the takeoff measures area, not thickness."
+    },
+    {
+      "code": "assumed_default",
+      "element": "roofs",
+      "field": "type",
+      "count": 1,
+      "ngm_ids": [
+        "p2c0-roof#0"
+      ],
+      "message": "1 roofs use a default for type: no catalog type matches its thickness; a name is proposed."
+    },
+    {
+      "code": "assumed_default",
+      "element": "rooms",
+      "field": "limit_offset_ft",
+      "count": 2,
+      "ngm_ids": [
+        "p1c0-floor",
+        "p2c0-floor"
+      ],
+      "message": "2 rooms use a default for limit_offset_ft: no ceiling height in the estimate; under the level above, else 9 ft."
+    },
+    {
+      "code": "assumed_default",
+      "element": "components",
+      "field": "offset_from_level_ft",
+      "count": 15,
+      "ngm_ids": [
+        "p1c0-lights#0",
+        "p1c0-lights#1",
+        "p1c0-lights#2",
+        "p1c0-lights#3",
+        "p1c0-outlets#0",
+        "p1c0-outlets#1",
+        "p1c0-wc#0",
+        "p1c0-sw#0",
+        "p2c0-lights#0",
+        "p2c0-lights#1",
+        "p2c0-lights#2",
+        "p2c0-lights#3",
+        "p2c0-outlets#0",
+        "p2c0-outlets#1",
+        "p2c0-wc#0"
+      ],
+      "message": "15 components use a default for offset_from_level_ft: a count is a point; typical mounting (receptacles 1.5 ft, switches 4 ft, lights at the ceiling)."
+    },
+    {
+      "code": "assumed_default",
+      "element": "components",
+      "field": "rotation_deg",
+      "count": 10,
+      "ngm_ids": [
+        "p1c0-lights#0",
+        "p1c0-lights#1",
+        "p1c0-lights#2",
+        "p1c0-lights#3",
+        "p1c0-wc#0",
+        "p2c0-lights#0",
+        "p2c0-lights#1",
+        "p2c0-lights#2",
+        "p2c0-lights#3",
+        "p2c0-wc#0"
+      ],
+      "message": "10 components use a default for rotation_deg: a count has no direction."
+    },
+    {
+      "code": "assumed_default",
+      "element": "project",
+      "field": "base_point",
+      "count": 1,
+      "message": "The project uses a default for base_point: a takeoff has no survey point: the sheet's bottom-left corner."
+    },
+    {
+      "code": "assumed_default",
+      "element": "project",
+      "field": "true_north_deg",
+      "count": 1,
+      "message": "The project uses a default for true_north_deg: a takeoff has no north arrow reading: up the sheet is north."
+    }
+  ],
+  "project": {
+    "name": "Sample Residence - 123 Example St",
+    "address": "123 Example St, Springfield, IL 62701",
+    "units": "ft",
+    "base_point": {
+      "x_ft": 0,
+      "y_ft": 0,
+      "elevation_ft": 0
+    },
+    "true_north_deg": 0,
+    "assumed_fields": [
+      "base_point",
+      "true_north_deg"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Existing",
+      "order": 1
+    },
+    {
+      "name": "New Construction",
+      "order": 2
+    }
+  ],
+  "concepts": [
+    {
+      "id": "c-0001-framing-2x6",
+      "code": "FR-2X6",
+      "name": "Wall framing 2x6",
+      "category": "Framing",
+      "subcategory": "Walls",
+      "unit": "SF",
+      "description": null,
+      "cost_code": "06 11 00",
+      "csi_code": "06 11 00",
+      "from_catalog": true,
+      "line_ids": [
+        "line-framing"
+      ]
+    },
+    {
+      "id": "c-0002-recessed-led",
+      "code": "EL-REC6",
+      "name": "Recessed LED light 6 in",
+      "category": "Electrical",
+      "subcategory": "Lighting",
+      "unit": "EA",
+      "description": null,
+      "cost_code": "26 51 00",
+      "csi_code": "26 51 00",
+      "from_catalog": true,
+      "line_ids": [
+        "line-lights"
+      ]
+    },
+    {
+      "id": "c-0003-lvp",
+      "code": "FL-LVP",
+      "name": "LVP flooring",
+      "category": "Finishes",
+      "subcategory": "Flooring",
+      "unit": "SF",
+      "description": null,
+      "cost_code": "Flooring",
+      "csi_code": null,
+      "from_catalog": true,
+      "line_ids": [
+        "line-floor"
+      ]
+    },
+    {
+      "id": "line:line-roof",
+      "code": "RF-01",
+      "name": "Asphalt shingle roofing",
+      "category": "Roofing",
+      "subcategory": "Roof covering",
+      "unit": "SQ",
+      "description": null,
+      "cost_code": null,
+      "csi_code": null,
+      "from_catalog": false,
+      "line_ids": [
+        "line-roof"
+      ]
     }
   ]
 }

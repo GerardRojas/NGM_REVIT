@@ -284,27 +284,50 @@ Schema completo en `manifests/_schema.json`. Estructura:
 Lo produce el **HUB**: estimador > pestaña **3D View** > Export > "Revit exchange (.ngm.json)". Sale de
 las marcas del take-off que estan VISIBLES en ese momento (aislamiento, ojos de nivel y de capa, capas
 Demolition/Existing). Schema: `manifests/ngm-model-2.schema.json` (draft 2020-12); ejemplo:
-`manifests/examples/ngm-model-2.example.json`. La copia de referencia vive junto al exportador en el
-HUB (`apps/hub-vite/src/features/estimator/ngm-model-2.schema.json`); si cambia alla, se copia aca.
+`manifests/examples/ngm-model-2.example.json`; **auditoria contra la API de Revit** (cada entrada de
+`Wall.Create`, `NewFamilyInstance`, `Floor.Create`, `NewFootPrintRoof`, `NewRoom`... -> su campo, o el
+default que se uso): `manifests/ngm-model-2.md`. La copia de referencia vive junto al exportador en el HUB
+(`apps/hub-vite/src/features/estimator/`); si cambia alla, se copia aca.
 
-- **Es un SUPERSET de `plan2revit/1`** (el manifest que arma el API desde los vectores del PDF,
-  `GET /takeoff/plans/{id}/revit-manifest`): `meta`, `levels`, `walls`, `fixtures`, `rooms`, `floors` y
-  `sheets` conservan sus claves y su significado. Un lector de v1 sigue funcionando.
-- **Agrega:** `meta.units/coordinate_system/estimate/exported_at/exported_by` (solo id de usuario) y
-  `meta.scope` (que se exporto); en `walls[]` un muro por tramo recto con `thickness_ft`, `phase`
-  (`new|demo|existing`), `base_offset_ft`, `joins {start,end}` (ids de `joins[]`), `type_in_catalog` y
-  `source {mark_id, line_ids}`; en `fixtures[]` (puertas y ventanas) `host_wall_index`,
-  `offset_along_wall_ft`, `width_ft/height_ft/sill_ft`, `assumed`, `swing`, `placement`
-  (`marked|spread`); `floors[]` y `roofs[]` (nuevo) con `holes`, `thickness_ft`, pendiente; `rooms[]` con
-  `boundary` y `area_sf`; `components[]` (conteos: categoria de Revit, `family_hint`, punto, altura);
-  `lines[]` (fascia, cumbrera, tuberia, zanjas) con polilinea y `edgeKind`; `issues[]` con lo que no se
-  pudo expresar (abertura sin muro, tamaño supuesto, posicion repartida) para mostrarlo en el plugin.
-- **Coordenadas igual que v1:** pies decimales, Y arriba, origen abajo-izquierda de la PAGINA de cada
-  hoja. La altura NO va en X/Y: `levels[].elevation_ft` + el offset de cada elemento. Hojas sin nivel
-  van a `"Unassigned"`, corridas en +X, como en `merge_manifests`.
+- **Es un SUPERSET de `plan2revit/1`** (`GET /takeoff/plans/{id}/revit-manifest` del API): `meta`, `levels`,
+  `walls`, `fixtures`, `rooms`, `floors` y `sheets` conservan claves y significado; `meta.source` sigue
+  siendo un objeto (`{engine: "takeoff_marks", sheets, plan_ids}`). Un lector de v1 sigue funcionando.
+- **Agrega lo que Revit necesita para crear nativo:** muros con `top_constraint`, `location_line`, `function`
+  (exterior/interior/foundation/retaining/unknown), `exterior_side` + `flip`, `structural`, `room_bounding`,
+  `joins`; puertas y ventanas con `host_wall_index`, `offset_along_wall_ft`, `type_params`, `sill_ft`,
+  `head_height_ft`, `facing_flipped`, `hand_flipped`, `mark`; `floors`/`ceilings` con `offset_ft` y
+  `structural`; `roofs` con `edges[]` (pendiente y alero por arista); `rooms` con `upper_limit` y
+  `limit_offset_ft`; `components` (conteos) con `host_kind`, `offset_from_level_ft`, `rotation_deg`;
+  `lines` con `mep` (sistema y diametro); `project` (nombre, direccion, unidades, base point, norte);
+  `phases` y en cada elemento `phase_created`/`phase_demolished`; `concepts[]` y `concept_ids` por elemento.
+- **Lo que un take-off no sabe va con default y aviso:** cada elemento lista sus `assumed_fields` y hay un
+  `issues[]` `assumed_default` por campo (con cuantos y cuales). El plugin debe mostrarlos.
+- **Actualizar, no duplicar:** `ngm_id` es estable (marca + tramo), `meta.revision` es un hash del contenido
+  y `meta.previous_revision` el ultimo exportado desde ese equipo.
+- **Coordenadas igual que v1:** pies, Y arriba, origen abajo-izquierda de la pagina; la altura va en
+  `levels[].elevation_ft` + el offset de cada elemento.
 - **El plugin debe leer v2 y seguir aceptando v1**: decidir por `meta.version` (`ngm-model/2` o
-  `plan2revit/1`; ausente = v1) y tratar todo lo nuevo como opcional al leer un v1. Ningun codigo de
-  Revit lee todavia ni v1 ni v2.
+  `plan2revit/1`; ausente = v1) y tratar todo lo nuevo como opcional al leer un v1. Ningun codigo de Revit
+  lee todavia ni v1 ni v2.
+
+### Family map (`ngm-family-map/1`): de concepto a familia de Revit
+
+Schema `manifests/ngm-family-map-1.schema.json`; mapa por defecto `definitions/family-map.default.json`.
+El HUB NO elige familias: escribe el exchange y el plugin resuelve cada elemento con el mapa. Cada regla
+dice `match` (coleccion, `revit_category`, `kind`, `function`, `concept_ids`/`concept_codes`, rangos en
+`params` como `type_params.width_ft`), `target` (`create`, familia, tipo, `type_strategy`) y `bindings`
+(parametro de Revit -> campo del exchange: Width -> `type_params.width_ft`, Sill Height -> `sill_ft`,
+Width de muro -> `thickness_ft`...).
+
+**Orden de resolucion** (el primero que encaja gana, en el orden del archivo dentro de cada nivel):
+1. `tier: "concept"`: por los conceptos del elemento (id del catalogo, codigo o CSI).
+2. `tier: "parametric"`: coleccion + categoria + tipo/funcion + rangos (p. ej. puerta de 2'-11" a 3'-1" ->
+   "NGM Door - Single : 36x80").
+3. `tier: "category"`: la familia generica de su categoria de Revit.
+4. Nada encaja: el elemento queda **sin resolver**; el plugin lo reporta y no lo crea.
+
+`meta.family_map_hint` (opcional, `{id, version}`) nombra el mapa propio de una organizacion cuando exista;
+null = el mapa por defecto.
 
 ## Revit API - Capacidades Clave
 
