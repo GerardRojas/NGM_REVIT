@@ -120,3 +120,20 @@ Each element carries `concept_ids` into the top-level `concepts[]` (id, code, na
 unit, description, cost_code, csi_code, from_catalog, line_ids). Which Revit family and type an element becomes
 is the family map's job (`ngm-family-map-1.schema.json`, default `../definitions/family-map.default.json`).
 `meta.family_map_hint` names an organisation's own map when there is one.
+
+## To the .glb of the same view (optional, since 2026-11-30)
+
+The 3D View also exports a `.glb`, written in the frame `ngm-page-middle/1`: metres, +Y up, x right, z down the sheet, origin at the reference sheet's page middle (the building frame before the view centres it), heights absolute. An `ngm-model/2` file exported from the same view says how to get there, so a reader that loads both (the Blender add-on of phase 2) puts them in the same place. Revit does not need it and ignores it.
+
+- `meta.coordinate_system.glb_frame` = `"ngm-page-middle/1"`, and `glb_frame_note` repeats the rule below.
+- Each `sheets[]` entry carries `to_glb_frame: { offset_ft: [ax, az], y_offset_ft?, placements? }`.
+
+A point `(X, Y)` of a piece at height `Z` (its level's `elevation_ft` plus the piece's offset) goes to:
+
+```
+x_m = (X + ax) * 0.3048
+y_m = (Z + dy) * 0.3048        dy = y_offset_ft, 0 when absent
+z_m = (az - Y) * 0.3048
+```
+
+with `[ax, az]` from the `sheets[]` entry whose `sheet_key` and `level` are the piece's. A sheet whose pieces sit in more than one frame lists each in `placements` by `kind` (`demo` only in models drawn with the old demolition offset; `main` the rest), and `offset_ft` is the main one. A piece with no `sheet_key` has no entry and cannot be converted. The keys are added after `meta.revision` is hashed: they never change the revision. Exact up to the 0.0001 ft the coordinates are rounded to; the hub's test `verify-export-glb-frame.test.ts` checks every wall end against the exported GLB within 1e-6 m.

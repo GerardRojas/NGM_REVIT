@@ -124,6 +124,13 @@
             },
             "note": {
               "type": "string"
+            },
+            "glb_frame": {
+              "const": "ngm-page-middle/1",
+              "description": "Optional: the frame the .glb export of the same view is written in (metres, +Y up, x right, z down the sheet). Each sheets[] entry's to_glb_frame takes its points there."
+            },
+            "glb_frame_note": {
+              "type": "string"
             }
           }
         },
@@ -796,6 +803,7 @@
               "ceiling-device",
               "wall-device",
               "floor-fixture",
+              "column",
               "pin"
             ]
           },
@@ -1014,6 +1022,39 @@
           },
           "sheet_key": {
             "type": "string"
+          },
+          "to_glb_frame": {
+            "description": "Optional: x_m = (X + offset_ft[0]) * 0.3048, y_m = (Z + y_offset_ft) * 0.3048, z_m = (offset_ft[1] - Y) * 0.3048 (see meta.coordinate_system.glb_frame_note).",
+            "allOf": [
+              {
+                "$ref": "#/$defs/glb_offset"
+              }
+            ],
+            "properties": {
+              "placements": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/glb_offset"
+                    }
+                  ],
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "main",
+                        "demo",
+                        "unassigned"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -1255,6 +1296,22 @@
     }
   },
   "$defs": {
+    "glb_offset": {
+      "type": "object",
+      "required": [
+        "offset_ft"
+      ],
+      "properties": {
+        "offset_ft": {
+          "$ref": "#/$defs/xy",
+          "description": "[ax, az] in feet: a sheet's point (X, Y) is at x = X + ax, z = az - Y in the .glb's frame (before metres)."
+        },
+        "y_offset_ft": {
+          "type": "number",
+          "description": "dy in feet, absent when 0: the .glb stands the sheet's pieces at Z + dy."
+        }
+      }
+    },
     "xy": {
       "type": "array",
       "items": {
